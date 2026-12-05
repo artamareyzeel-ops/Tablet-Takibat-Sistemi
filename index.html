@@ -3,39 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SYS // Pendataan Tablet Asrama</title>
+  <title>Pendataan Tablet Asrama</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #050a14;
-      --panel: rgba(12, 22, 42, 0.85);
-      --cyan: #00f0ff;
-      --cyan-dim: rgba(0, 240, 255, 0.25);
-      --cyan-glow: rgba(0, 240, 255, 0.45);
-      --text: #e2f1ff;
-      --muted: #7e9bc2;
-      --ok: #00ff9d;
-      --warn: #ffb703;
-      --err: #ff2a5f;
-      --blue: #38bdf8;
+      --emerald-dark: #064e3b;
+      --emerald: #047857;
+      --gold: #c99738;
+      --gold-light: #fef3c7;
+      --bg: #f8f5ee;
+      --card: #ffffff;
+      --border: #e7dfd1;
+      --text: #1c2420;
+      --muted: #64706a;
+      --ok: #15803d;
+      --warn: #b45309;
+      --err: #b91c1c;
+      --blue: #1d4ed8;
     }
 
     * {
       box-sizing: border-box;
-      font-family: 'Rajdhani', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background-color: var(--bg-dark);
-      background-image:
-        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-        radial-gradient(circle at 50% 0%, rgba(0, 140, 255, 0.16), transparent 60%);
-      background-size: 28px 28px, 28px 28px, 100% 100%;
+      background-color: var(--bg);
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c99738' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3C/g%3E%3C/svg%3E");
       color: var(--text);
       padding: 20px 14px 44px;
     }
@@ -45,121 +43,93 @@
       margin: 0 auto;
     }
 
-    /* Hero HUD Header */
+    /* Hero Header Islami */
     .hero {
-      background: linear-gradient(145deg, rgba(8, 18, 38, 0.95), rgba(14, 34, 68, 0.9));
-      border: 1px solid var(--cyan-dim);
-      border-radius: 4px 18px 4px 18px;
-      padding: 26px 20px;
+      background: linear-gradient(145deg, var(--emerald-dark) 0%, #065f46 60%, #047857 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 26px 22px 28px;
       text-align: center;
       margin-bottom: 18px;
+      border: 1.5px solid rgba(201, 151, 56, 0.55);
+      box-shadow: 0 12px 28px rgba(6, 78, 59, 0.22);
       position: relative;
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.12), inset 0 0 20px rgba(0, 240, 255, 0.05);
       overflow: hidden;
     }
 
     .hero::before {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      inset: 6px;
+      border: 1px solid rgba(201, 151, 56, 0.28);
+      border-radius: 16px;
+      pointer-events: none;
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      color: var(--ok);
-      background: rgba(0, 255, 157, 0.08);
-      border: 1px solid rgba(0, 255, 157, 0.3);
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 14px;
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 8px var(--ok);
-      animation: pulse 1.6s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
+    .bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      color: #f6d58e;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
     }
 
     .hero-icon {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       margin: 0 auto 12px;
-      border: 1px solid var(--cyan);
-      background: rgba(0, 240, 255, 0.08);
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(246, 213, 142, 0.45);
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
     }
 
     .hero h1 {
-      font-family: 'Orbitron', sans-serif;
       margin: 0;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 1px;
-      color: #fff;
-      text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+      letter-spacing: -0.2px;
+      color: #ffffff;
     }
 
     .hero p {
       margin: 6px 0 0;
       font-size: 13px;
-      color: var(--muted);
-      letter-spacing: 0.6px;
+      color: #d1fae5;
+      font-weight: 400;
     }
 
-    /* Card HUD */
+    /* Card Umum */
     .card {
-      background: var(--panel);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--cyan-dim);
-      border-radius: 4px 16px 4px 16px;
-      padding: 20px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 22px rgba(6, 78, 59, 0.06);
+      border: 1px solid var(--border);
       margin-bottom: 16px;
       position: relative;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
 
-    .card::after {
+    .card::before {
       content: '';
       position: absolute;
-      bottom: 0; right: 0;
-      width: 16px; height: 16px;
-      border-bottom: 2px solid var(--cyan);
-      border-right: 2px solid var(--cyan);
-      border-bottom-right-radius: 16px;
-      pointer-events: none;
+      top: 0; left: 24px; right: 24px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius: 0 0 4px 4px;
     }
 
     .section-title {
-      font-family: 'Orbitron', sans-serif;
       margin: 0 0 4px;
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 700;
-      color: var(--cyan);
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
+      color: var(--emerald-dark);
     }
 
     .section-sub {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
       margin-bottom: 16px;
     }
@@ -167,35 +137,27 @@
     label {
       display: block;
       font-size: 12px;
-      font-weight: 700;
-      color: #a5c8f0;
-      margin: 14px 0 5px;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
+      font-weight: 600;
+      color: #2c3e35;
+      margin: 14px 0 6px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 11px 13px;
-      border: 1px solid rgba(0, 240, 255, 0.28);
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #ffffff;
-      background: rgba(5, 12, 26, 0.85);
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fcfaf5;
       transition: all 0.2s ease;
-    }
-
-    select option {
-      background: #0a1428;
-      color: #fff;
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--cyan);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
-      background: rgba(8, 18, 38, 0.95);
+      border-color: var(--emerald);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
     }
 
     textarea { resize: vertical; }
@@ -204,40 +166,34 @@
       width: 100%;
       padding: 13px 16px;
       border: none;
-      border-radius: 4px 12px 4px 12px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
       margin-top: 14px;
-      transition: all 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
     button:active { transform: scale(0.98); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-primary {
-      background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
-      color: #030914;
-      box-shadow: 0 0 18px rgba(0, 198, 255, 0.4);
-    }
-
-    .btn-primary:hover {
-      box-shadow: 0 0 26px rgba(0, 240, 255, 0.65);
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(201, 151, 56, 0.4);
+      box-shadow: 0 6px 16px rgba(6, 78, 59, 0.2);
     }
 
     .btn-outline {
-      background: rgba(0, 240, 255, 0.06);
-      color: var(--cyan);
-      border: 1px solid var(--cyan-dim);
+      background: #f5f0e6;
+      color: var(--emerald-dark);
+      border: 1px solid var(--border);
     }
 
     .btn-wa {
-      background: linear-gradient(135deg, #00e676 0%, #00b248 100%);
-      color: #03140b;
-      box-shadow: 0 0 18px rgba(0, 230, 118, 0.35);
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.2);
     }
 
     .hidden { display: none; }
@@ -246,26 +202,24 @@
 
     /* Stat Box */
     .stat-box {
-      background: rgba(5, 12, 26, 0.75);
-      border: 1px solid rgba(0, 240, 255, 0.2);
-      padding: 12px 6px;
-      border-radius: 10px;
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      padding: 12px 8px;
+      border-radius: 14px;
       text-align: center;
     }
 
     .stat-box b {
-      font-family: 'Orbitron', sans-serif;
       font-size: 20px;
       font-weight: 700;
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .stat-box span {
       font-size: 11px;
       color: var(--muted);
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
+      font-weight: 500;
     }
 
     .dorm-badges {
@@ -277,35 +231,33 @@
 
     .badge {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
+      border-radius: 20px;
+      background: #f3efe6;
+      color: var(--emerald-dark);
     }
 
-    .badge-ok { background: rgba(0, 255, 157, 0.1); border-color: rgba(0, 255, 157, 0.35); color: var(--ok); }
-    .badge-warn { background: rgba(255, 183, 3, 0.1); border-color: rgba(255, 183, 3, 0.35); color: var(--warn); }
-    .badge-err { background: rgba(255, 42, 95, 0.12); border-color: rgba(255, 42, 95, 0.4); color: var(--err); }
+    .badge-ok { background: #dcfce7; color: var(--ok); }
+    .badge-warn { background: #fef3c7; color: var(--warn); }
+    .badge-err { background: #fee2e2; color: var(--err); }
 
     .info-box {
-      background: rgba(5, 12, 26, 0.7);
-      border-left: 3px solid var(--cyan);
+      background: #fcfaf5;
+      border-left: 3px solid var(--gold);
       padding: 10px 12px;
-      border-radius: 6px;
+      border-radius: 8px;
       margin-top: 10px;
-      font-size: 14px;
-      line-height: 1.45;
+      font-size: 13px;
+      line-height: 1.5;
     }
 
     .warn {
-      background: rgba(255, 183, 3, 0.12);
-      border: 1px solid rgba(255, 183, 3, 0.4);
+      background: #fef3c7;
       color: var(--warn);
       padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 13px;
+      border-radius: 10px;
+      font-size: 12px;
       margin-top: 10px;
       font-weight: 600;
     }
@@ -313,18 +265,15 @@
     .msg {
       text-align: center;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       margin-top: 12px;
-      color: var(--cyan);
-      letter-spacing: 0.5px;
+      color: var(--emerald-dark);
     }
 
     .footer-note {
       text-align: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
-      letter-spacing: 1.2px;
-      color: #47638a;
+      font-size: 11px;
+      color: #8c8270;
       margin-top: 18px;
     }
   </style>
@@ -335,43 +284,42 @@
   <!-- VIEW 1: HALAMAN UTAMA (LOGIN) -->
   <div id="view-login">
     <div class="hero">
-      <div class="status-pill"><span class="pulse-dot"></span> SYSTEM ONLINE</div>
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
       <div class="hero-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-          <path d="M9 7h6"></path>
-          <path d="M9 11h6"></path>
-          <circle cx="12" cy="17" r="1"></circle>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f6d58e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          <path d="M19 3v4"></path>
+          <path d="M21 5h-4"></path>
         </svg>
       </div>
-      <h1>TAB-OS // ASRAMA</h1>
-      <p>UNIT MONITORING & DIAGNOSTIC SYSTEM</p>
+      <h1>Pendataan Tablet Asrama</h1>
+      <p>Amanah & Tertib Pengelolaan Perangkat Belajar</p>
     </div>
 
     <div class="card">
-      <div class="section-title">Terminal Akses</div>
-      <div class="section-sub">Pilih sektor asrama untuk update data atau masuk ke mode pemantauan Admin.</div>
+      <div class="section-title">Portal Pendataan</div>
+      <div class="section-sub">Pilih asrama untuk memperbarui data, atau masuk sebagai Admin untuk pemantauan.</div>
 
       <label for="login-role">Pilih Asrama / Admin</label>
       <select id="login-role" onchange="togglePinField()">
-        <option value="">Menghubungkan ke server...</option>
+        <option value="">Memuat daftar...</option>
       </select>
 
       <div id="pin-wrapper">
-        <label for="login-pin">Kode Otorisasi (PIN)</label>
-        <input type="password" id="login-pin" inputmode="numeric" placeholder="••••">
+        <label for="login-pin">PIN Akses</label>
+        <input type="password" id="login-pin" inputmode="numeric" placeholder="Masukkan PIN">
       </div>
 
-      <button class="btn-primary" onclick="doLogin()">Inisialisasi Akses</button>
+      <button class="btn-primary" onclick="doLogin()">Masuk</button>
       <div id="login-msg" class="msg"></div>
     </div>
 
-    <div class="footer-note">SYNCED WITH GOOGLE SHEETS ENGINE</div>
+    <div class="footer-note">Terhubung otomatis dengan Google Sheets</div>
   </div>
 
   <!-- VIEW 2: FORM INPUT PENGURUS ASRAMA -->
   <div id="view-staff" class="card hidden">
-    <div class="section-title" id="staff-title">UNIT ASRAMA</div>
+    <div class="section-title" id="staff-title">Input Data Asrama</div>
     <div class="section-sub" id="staff-last-update"></div>
 
     <div class="grid-2">
@@ -397,30 +345,30 @@
     </div>
     <div id="warn-selisih" class="warn hidden"></div>
 
-    <label>Log Kendala / Kerusakan</label>
+    <label>Rincian Kendala / Kerusakan</label>
     <textarea id="inp-detail-kendala" rows="3" placeholder="Contoh: Tablet 03 baterai boros, Tablet 07 layar retak..."></textarea>
 
-    <label>Tablet Tambahan Dibutuhkan (0 jika cukup)</label>
+    <label>Tablet Tambahan yang Dibutuhkan (Isi 0 jika cukup)</label>
     <input type="number" id="inp-tambahan" min="0" value="0">
 
-    <label>Alasan Permintaan Tambahan</label>
+    <label>Alasan Membutuhkan Tambahan</label>
     <textarea id="inp-alasan" rows="2" placeholder="Contoh: Jumlah santri bertambah 3 orang..."></textarea>
 
-    <button class="btn-primary" id="btn-save" onclick="saveDormData()">Transmit & Simpan Data</button>
-    <button class="btn-outline" onclick="logout()">Kembali ke Terminal</button>
+    <button class="btn-primary" id="btn-save" onclick="saveDormData()">Simpan Data</button>
+    <button class="btn-outline" onclick="logout()">Kembali ke Halaman Utama</button>
     <div id="staff-msg" class="msg"></div>
   </div>
 
   <!-- VIEW 3: DASHBOARD ADMIN (PEMANTAUAN) -->
   <div id="view-admin" class="hidden">
     <div class="card">
-      <div class="section-title">Command Center // Admin</div>
-      <div class="section-sub">Telemetri kondisi tablet seluruh asrama secara real-time.</div>
+      <div class="section-title">Pemantauan Admin</div>
+      <div class="section-sub">Rekapitulasi kondisi tablet seluruh asrama secara real-time.</div>
       <div id="admin-global-stats" class="grid-3" style="margin-bottom:14px;"></div>
-      <button class="btn-wa" onclick="shareWhatsApp()">Kirim Laporan WhatsApp</button>
+      <button class="btn-wa" onclick="shareWhatsApp()">Kirim Rekap ke WhatsApp</button>
       <div class="grid-2">
-        <button class="btn-outline" onclick="loadDashboard()">Sync Data</button>
-        <button class="btn-outline" onclick="logout()">Disconnect</button>
+        <button class="btn-outline" onclick="loadDashboard()">Refresh Data</button>
+        <button class="btn-outline" onclick="logout()">Keluar</button>
       </div>
     </div>
     <div id="admin-dorm-list"></div>
@@ -449,10 +397,10 @@
       configList.forEach(d => {
         sel.innerHTML += `<option value="${d.name}">${d.name}</option>`;
       });
-      sel.innerHTML += `<option value="ADMIN">ADMIN // PEMANTAUAN</option>`;
+      sel.innerHTML += `<option value="ADMIN">Admin (Pemantauan)</option>`;
       togglePinField();
     } catch (e) {
-      document.getElementById('login-msg').innerText = 'ERR: Gagal terhubung. Cek SCRIPT_URL.';
+      document.getElementById('login-msg').innerText = 'Gagal terhubung. Pastikan SCRIPT_URL benar.';
     }
   };
 
@@ -478,7 +426,7 @@
     const msg = document.getElementById('login-msg');
     if (!role) return;
 
-    msg.innerText = 'MEMVERIFIKASI AKSES...';
+    msg.innerText = 'Memuat data...';
     if (role === 'ADMIN') {
       const res = await postAPI({ action: 'getDashboard', pin });
       if (res.status !== 'ok') { msg.innerText = res.message; return; }
@@ -492,7 +440,7 @@
       session = { role, pin };
       const d = res.data;
       document.getElementById('staff-title').innerText = role;
-      document.getElementById('staff-last-update').innerText = `LAST SYNC: ${d.lastUpdate}`;
+      document.getElementById('staff-last-update').innerText = `Terakhir diperbarui: ${d.lastUpdate}`;
       document.getElementById('inp-ada').value = d.jumlahAda;
       document.getElementById('inp-normal').value = d.normal;
       document.getElementById('inp-rusak').value = d.rusak;
@@ -519,7 +467,7 @@
       + (Number(document.getElementById('inp-kendala').value) || 0);
     const warn = document.getElementById('warn-selisih');
     if (ada > 0 && totalKondisi !== ada) {
-      warn.innerText = `ALERT: Total Normal + Rusak + Kendala (${totalKondisi}) tidak cocok dengan Jumlah Ada (${ada}).`;
+      warn.innerText = `Catatan: Total Normal + Rusak + Kendala (${totalKondisi}) belum sama dengan Jumlah Ada (${ada}).`;
       warn.classList.remove('hidden');
     } else {
       warn.classList.add('hidden');
@@ -530,7 +478,7 @@
     const btn = document.getElementById('btn-save');
     const msg = document.getElementById('staff-msg');
     btn.disabled = true;
-    btn.innerText = 'TRANSMITTING...';
+    btn.innerText = 'Menyimpan...';
 
     const res = await postAPI({
       action: 'saveDormData',
@@ -546,13 +494,13 @@
     });
 
     if (res.status === 'ok') {
-      msg.innerText = 'DATA TERSINKRONISASI!';
-      document.getElementById('staff-last-update').innerText = `LAST SYNC: ${res.lastUpdate}`;
+      msg.innerText = 'Alhamdulillah, data berhasil disimpan!';
+      document.getElementById('staff-last-update').innerText = `Terakhir diperbarui: ${res.lastUpdate}`;
     } else {
       msg.innerText = res.message;
     }
     btn.disabled = false;
-    btn.innerText = 'Transmit & Simpan Data';
+    btn.innerText = 'Simpan Data';
   }
 
   async function loadDashboard() {
@@ -571,25 +519,25 @@
     });
 
     document.getElementById('admin-global-stats').innerHTML = `
-      <div class="stat-box"><b style="color:#ffffff;">${totAda}</b><span>Total Ada</span></div>
-      <div class="stat-box"><b style="color:#00ff9d;">${totNormal}</b><span>Normal</span></div>
-      <div class="stat-box"><b style="color:#ffb703;">${totKendala}</b><span>Kendala</span></div>
-      <div class="stat-box"><b style="color:#ff2a5f;">${totRusak}</b><span>Rusak</span></div>
-      <div class="stat-box"><b style="color:#38bdf8;">${totTambahan}</b><span>Tambahan</span></div>
+      <div class="stat-box"><b style="color:#064e3b;">${totAda}</b><span>Total Ada</span></div>
+      <div class="stat-box"><b style="color:#15803d;">${totNormal}</b><span>Normal</span></div>
+      <div class="stat-box"><b style="color:#b45309;">${totKendala}</b><span>Kendala</span></div>
+      <div class="stat-box"><b style="color:#b91c1c;">${totRusak}</b><span>Rusak</span></div>
+      <div class="stat-box"><b style="color:#1d4ed8;">${totTambahan}</b><span>Tambahan</span></div>
     `;
 
     document.getElementById('admin-dorm-list').innerHTML = dashboardData.map(d => `
       <div class="card">
         <div class="section-title">${d.asrama}</div>
-        <div class="section-sub" style="margin-bottom:8px;">LAST SYNC: ${d.lastUpdate}</div>
+        <div class="section-sub" style="margin-bottom:8px;">Update: ${d.lastUpdate}</div>
         <div class="dorm-badges">
-          <span class="badge">ADA: ${d.jumlahAda}</span>
-          <span class="badge badge-ok">NORMAL: ${d.normal}</span>
-          <span class="badge badge-warn">KENDALA: ${d.kendala}</span>
-          <span class="badge badge-err">RUSAK: ${d.rusak}</span>
+          <span class="badge">Ada: ${d.jumlahAda}</span>
+          <span class="badge badge-ok">Normal: ${d.normal}</span>
+          <span class="badge badge-warn">Kendala: ${d.kendala}</span>
+          <span class="badge badge-err">Rusak: ${d.rusak}</span>
         </div>
-        ${d.detailKendala ? `<div class="info-box"><b>LOG KENDALA / KERUSAKAN:</b><br>${d.detailKendala}</div>` : ''}
-        ${d.butuhTambahan > 0 ? `<div class="info-box" style="border-left-color:#38bdf8;"><b>BUTUH TAMBAHAN: ${d.butuhTambahan} UNIT</b>${d.alasanTambahan ? `<br>Alasan: ${d.alasanTambahan}` : ''}</div>` : ''}
+        ${d.detailKendala ? `<div class="info-box"><b>Kendala/Kerusakan:</b><br>${d.detailKendala}</div>` : ''}
+        ${d.butuhTambahan > 0 ? `<div class="info-box" style="border-left-color:#1d4ed8;"><b>Butuh Tambahan: ${d.butuhTambahan} unit</b>${d.alasanTambahan ? `<br>Alasan: ${d.alasanTambahan}` : ''}</div>` : ''}
       </div>
     `).join('');
   }
