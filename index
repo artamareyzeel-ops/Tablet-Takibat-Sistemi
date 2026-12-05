@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendataan Tablet Asrama</title>
+  <style>
+    :root { --primary: #1e3a8a; --bg: #f1f5f9; --card: #ffffff; --danger: #dc2626; --success: #16a34a; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: #0f172a; padding: 16px; }
+    .container { max-width: 540px; margin: 0 auto; }
+    .card { background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    h1, h2, h3 { margin-top: 0; color: var(--primary); }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
+    button { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 12px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #e2e8f0; color: #1e293b; }
+    .btn-wa { background: #25d366; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 13px; width: auto; margin-top: 6px; }
+    .hidden { display: none; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .issue-box { border: 1px solid #e2e8f0; background: #f8fafc; padding: 12px; border-radius: 8px; margin-top: 10px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat-card { background: #eff6ff; padding: 12px; border-radius: 8px; text-align: center; }
+    .stat-card b { font-size: 20px; color: var(--primary); display: block; }
+    .badge-err { color: var(--danger); font-weight: 600; }
+    .msg { text-align: center; font-size: 14px; margin-top: 10px; font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- VIEW 1: LOGIN -->
+  <div id="view-login" class="card">
+    <h2>Pendataan Tablet Asrama</h2>
+    <label for="login-role">Pilih Asrama / Admin</label>
+    <select id="login-role">
+      <option value="">Memuat daftar...</option>
+    </select>
+    <label for="login-pin">Masukkan PIN</label>
+    <input type="password" id="login-pin" inputmode="numeric" placeholder="Contoh: 1111">
+    <button class="btn-primary" id="btn-login" onclick="doLogin()">Masuk</button>
+    <div id="login-msg" class="msg"></div>
+  </div>
+
+  <!-- VIEW 2: FORM INPUT STAF ASRAMA -->
+  <div id="view-staff" class="card hidden">
+    <h2 id="staff-title">Input Data</h2>
+    <div class="grid-2">
+      <div>
+        <label>Target Tablet</label>
+        <input type="number" id="inp-target" readonly style="background:#f1f5f9;">
+      </div>
+      <div>
+        <label>Tablet Tersedia</label>
+        <input type="number" id="inp-tersedia" min="0" oninput="hitungKurang()">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <label>Kekurangan (Otomatis)</label>
+        <input type="number" id="inp-kurang" readonly style="background:#f1f5f9;">
+      </div>
+      <div>
+        <label>Headset Baik</label>
+        <input type="number" id="inp-hs-baik" min="0" value="0">
+      </div>
+    </div>
+    <label>Headset Rusak / Hilang</label>
+    <input type="number" id="inp-hs-rusak" min="0" value="0">
+
+    <label>Detail Nomor Tablet Bermasalah / Rusak</label>
+    <div id="issues-container"></div>
+    <button class="btn-outline" type="button" onclick="addIssueRow()">+ Tambah No. Tablet Bermasalah</button>
+
+    <label>Catatan Tambahan</label>
+    <textarea id="inp-catatan" rows="2" placeholder="Opsional..."></textarea>
+
+    <button class="btn-primary" id="btn-save" onclick="saveReport()">Simpan Laporan</button>
+    <button class="btn-outline" onclick="logout()">Kembali</button>
+    <div id="staff-msg" class="msg"></div>
+  </div>
+
+  <!-- VIEW 3: DASHBOARD ADMIN -->
+  <div id="view-admin" class="card hidden">
+    <h2>Dashboard Admin</h2>
+    <div id="admin-stats" class="stat-grid"></div>
+    <div id="admin-list"></div>
+    <button class="btn-wa" onclick="shareWhatsApp()">Bagikan Rekap ke WhatsApp</button>
+    <button class="btn-outline" onclick="loadDashboard()">Refresh Data</button>
+    <button class="btn-outline" onclick="logout()">Keluar</button>
+  </div>
+
+</div>
+
+<script>
+  // GANTI DENGAN URL WEB APP APPS SCRIPT KAMU
+  const SCRIPT_URL = 'URL_WEB_APP_KAMU';
+
+  let currentSession = { role: '', pin: '', target: 0 };
+  let dashboardData = [];
+
+  // Ambil daftar asrama saat halaman dibuka
+  window.onload = async () => {
+    try {
+      const res = await fetch(`${SCRIPT_URL}?action=getConfig`);
+      const data = await res.json();
+      const sel = document.getElementById('login-role');
+      sel.innerHTML = '';
+      data.dorms.forEach(d => {
+        sel.innerHTML += `<option value="${d.name}">${d.name}</option>`;
+      });
+      sel.innerHTML += `<option value="ADMIN">Admin Dashboard</option>`;
+    } catch (e) {
+      document.getElementById('login-msg').innerText = 'Gagal terhubung ke server. Cek SCRIPT_URL.';
+    }
+  };
+
+  async function postAPI(payload) {
+    // Sengaja tanpa header application/json agar tidak kena blokir CORS di Apps Script
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  async function doLogin() {
+    const role = document.getElementById('login-role').value;
+    const pin = document.getElementById('login-pin').value.trim();
+    const msg = document.getElementById('login-msg');
+    if (!role || !pin) { msg.innerText = 'Pilih asrama dan isi PIN.'; return; }
+
+    msg.innerText = 'Memverifikasi...';
+    const res = await postAPI({ action: 'login', role, pin });
+    if (res.status !== 'ok') {
+      msg.innerText = res.message;
+      return;
+    }
+
+    currentSession = { role: res.role, pin, target: res.target };
+    msg.innerText = '';
+    document.getElementById('view-login').classList.add('hidden');
+
+    if (role === 'ADMIN') {
+      document.getElementById('view-admin').classList.remove('hidden');
+      loadDashboard();
+    } else {
+      document.getElementById('staff-title').innerText = `Input Data - ${res.role}`;
+      document.getElementById('inp-target').value = res.target;
+      document.getElementById('inp-tersedia').value = res.target;
+      hitungKurang();
+      document.getElementById('issues-container').innerHTML = '';
+      document.getElementById('view-staff').classList.remove('hidden');
+    }
+  }
+
+  function hitungKurang() {
+    const target = Number(document.getElementById('inp-target').value) || 0;
+    const tersedia = Number(document.getElementById('inp-tersedia').value) || 0;
+    document.getElementById('inp-kurang').value = Math.max(0, target - tersedia);
+  }
+
+  function addIssueRow() {
+    const div = document.createElement('div');
+    div.className = 'issue-box';
+    div.innerHTML = `
+      <div class="grid-2">
+        <input type="text" class="iss-no" placeholder="No. Tablet (cth: 05)">
+        <select class="iss-jenis">
+          <option value="Layar Pecah">Layar Pecah</option>
+          <option value="Baterai/Charging">Baterai/Charging</option>
+          <option value="Software/Lag">Software/Lag</option>
+          <option value="Mati Total">Mati Total</option>
+          <option value="Hilang">Hilang</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+      <select class="iss-hs" style="margin-top:8px;">
+        <option value="Headset Baik">Headset Baik</option>
+        <option value="Headset Rusak">Headset Rusak</option>
+        <option value="Headset Hilang">Headset Hilang</option>
+      </select>
+      <input type="text" class="iss-ket" placeholder="Detail kerusakan..." style="margin-top:8px;">
+      <button type="button" class="btn-danger" onclick="this.parentElement.remove()">Hapus</button>
+    `;
+    document.getElementById('issues-container').appendChild(div);
+  }
+
+  async function saveReport() {
+    const btn = document.getElementById('btn-save');
+    const msg = document.getElementById('staff-msg');
+    btn.disabled = true;
+    msg.innerText = 'Menyimpan ke Google Sheets...';
+
+    const issues = [];
+    document.querySelectorAll('.issue-box').forEach(box => {
+      issues.push({
+        noTablet: box.querySelector('.iss-no').value.trim() || '-',
+        jenisMasalah: box.querySelector('.iss-jenis').value,
+        statusHeadset: box.querySelector('.iss-hs').value,
+        keterangan: box.querySelector('.iss-ket').value.trim() || '-'
+      });
+    });
+
+    const payload = {
+      action: 'saveReport',
+      asrama: currentSession.role,
+      pin: currentSession.pin,
+      target: document.getElementById('inp-target').value,
+      tersedia: document.getElementById('inp-tersedia').value,
+      headsetBaik: document.getElementById('inp-hs-baik').value,
+      headsetBermasalah: document.getElementById('inp-hs-rusak').value,
+      catatan: document.getElementById('inp-catatan').value.trim(),
+      issues
+    };
+
+    try {
+      const res = await postAPI(payload);
+      msg.innerText = res.status === 'ok' ? 'Berhasil disimpan!' : res.message;
+    } catch (e) {
+      msg.innerText = 'Gagal menyimpan. Coba lagi.';
+    }
+    btn.disabled = false;
+  }
+
+  async function loadDashboard() {
+    document.getElementById('admin-list').innerHTML = 'Memuat data...';
+    const res = await postAPI({ action: 'getDashboard', pin: currentSession.pin });
+    if (res.status !== 'ok') return;
+
+    dashboardData = res.summary;
+    let totTersedia = 0, totMasalah = 0, totKurang = 0, totHsRusak = 0;
+
+    let html = '';
+    dashboardData.forEach(d => {
+      totTersedia += d.tersedia;
+      totMasalah += d.bermasalah;
+      totKurang += d.kurang;
+      totHsRusak += d.headsetBermasalah;
+
+      let issueHtml = d.issues.length
+        ? d.issues.map(i => `<li><b>#${i.noTablet}</b> (${i.jenisMasalah}) - ${i.statusHeadset} | ${i.keterangan}</li>`).join('')
+        : '<li>Tidak ada tablet bermasalah</li>';
+
+      html += `
+        <div class="issue-box">
+          <b>${d.asrama}</b> <small>(${d.tanggal})</small><br>
+          Tersedia: <b>${d.tersedia}/${d.target}</b> | Bermasalah: <span class="badge-err">${d.bermasalah}</span> | Kurang: <b>${d.kurang}</b><br>
+          Headset Baik: ${d.headsetBaik} | Rusak/Hilang: ${d.headsetBermasalah}
+          <ul style="margin:6px 0 0; padding-left:18px; font-size:13px;">${issueHtml}</ul>
+        </div>
+      `;
+    });
+
+    document.getElementById('admin-stats').innerHTML = `
+      <div class="stat-card"><b>${totTersedia}</b>Tersedia</div>
+      <div class="stat-card"><b>${totMasalah}</b>Bermasalah</div>
+      <div class="stat-card"><b>${totKurang}</b>Kurang</div>
+      <div class="stat-card"><b>${totHsRusak}</b>Headset Rusak</div>
+    `;
+    document.getElementById('admin-list').innerHTML = html || 'Belum ada laporan masuk.';
+  }
+
+  function shareWhatsApp() {
+    if (!dashboardData.length) return;
+    let text = `*REKAP PENDATAAN TABLET ASRAMA*\n\n`;
+    dashboardData.forEach(d => {
+      text += `*${d.asrama}* (${d.tanggal})\n`;
+      text += `- Tersedia: ${d.tersedia}/${d.target} (Kurang: ${d.kurang})\n`;
+      text += `- Bermasalah: ${d.bermasalah} | Headset Rusak/Hilang: ${d.headsetBermasalah}\n`;
+      if (d.issues.length) {
+        d.issues.forEach(i => {
+          text += `  • No.${i.noTablet}: ${i.jenisMasalah} (${i.keterangan}) [${i.statusHeadset}]\n`;
+        });
+      }
+      if (d.catatan) text += `- Catatan: ${d.catatan}\n`;
+      text += `\n`;
+    });
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  function logout() {
+    currentSession = { role: '', pin: '', target: 0 };
+    document.getElementById('login-pin').value = '';
+    document.getElementById('view-staff').classList.add('hidden');
+    document.getElementById('view-admin').classList.add('hidden');
+    document.getElementById('view-login').classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
