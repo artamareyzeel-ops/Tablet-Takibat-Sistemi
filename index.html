@@ -5,51 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pendataan Tablet Asrama</title>
   <style>
-    :root {
-      --primary: #1e3a8a; --bg: #f1f5f9; --card: #ffffff;
-      --normal: #16a34a; --kendala: #d97706; --rusak: #dc2626;
-    }
+    :root { --primary: #1e3a8a; --bg: #f1f5f9; --card: #ffffff; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: #0f172a; padding: 14px; padding-bottom: 80px; }
-    .container { max-width: 560px; margin: 0 auto; }
-    .card { background: var(--card); border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 14px; }
+    body { margin: 0; background: var(--bg); color: #0f172a; padding: 14px; }
+    .container { max-width: 540px; margin: 0 auto; }
+    .card { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 14px; }
     h2, h3 { margin: 0 0 12px; color: var(--primary); }
-    label { display: block; font-size: 12px; font-weight: 600; margin: 8px 0 4px; color: #475569; }
-    input, select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
-    button { width: 100%; padding: 11px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+    textarea { resize: vertical; }
+    button { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-outline { background: #e2e8f0; color: #1e293b; }
     .btn-wa { background: #25d366; color: #fff; }
     .hidden { display: none; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-box { background: #eff6ff; padding: 10px 6px; border-radius: 8px; text-align: center; }
     .stat-box b { font-size: 18px; color: var(--primary); display: block; }
     .stat-box span { font-size: 11px; color: #475569; }
-
-    .unit-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
-    .unit-head { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
-    .unit-head input { font-weight: 700; color: var(--primary); }
-    .btn-del { width: auto; margin: 0; padding: 8px 12px; background: #fee2e2; color: var(--rusak); }
-
-    .status-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
-    .st-btn { margin: 0; padding: 8px 4px; font-size: 13px; background: #e2e8f0; color: #334155; border-radius: 6px; }
-    .st-btn.active-Normal { background: var(--normal); color: #fff; }
-    .st-btn.active-Kendala { background: var(--kendala); color: #fff; }
-    .st-btn.active-Rusak { background: var(--rusak); color: #fff; }
-
-    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 10px 14px; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); display: flex; gap: 8px; justify-content: center; }
-    .sticky-bar > div { width: 100%; max-width: 560px; display: flex; gap: 8px; }
-    .sticky-bar button { margin: 0; }
-    .msg { text-align: center; font-size: 13px; font-weight: 600; margin-top: 8px; }
+    .info-box { background: #f8fafc; border-left: 3px solid var(--primary); padding: 8px 10px; border-radius: 6px; margin-top: 8px; font-size: 13px; }
+    .warn { color: #d97706; font-size: 12px; margin-top: 6px; font-weight: 600; }
+    .msg { text-align: center; font-size: 13px; font-weight: 600; margin-top: 10px; }
   </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- VIEW 1: PILIH ASRAMA & LOGIN -->
+  <!-- VIEW 1: LOGIN -->
   <div id="view-login" class="card">
     <h2>Pendataan Tablet Asrama</h2>
     <label>Pilih Asrama / Admin</label>
@@ -60,56 +43,66 @@
       <label>Masukkan PIN</label>
       <input type="password" id="login-pin" inputmode="numeric" placeholder="Masukkan PIN">
     </div>
-    <button class="btn-primary" onclick="doLogin()">Buka Data</button>
+    <button class="btn-primary" onclick="doLogin()">Masuk</button>
     <div id="login-msg" class="msg"></div>
   </div>
 
-  <!-- VIEW 2: UPDATE STATUS CEPAT (STAF ASRAMA) -->
-  <div id="view-staff" class="hidden">
-    <div class="card">
-      <h2 id="staff-title">Asrama</h2>
-      <div class="grid-4">
-        <div class="stat-box"><b id="lbl-ada">0</b><span>Ada</span></div>
-        <div class="stat-box"><b id="lbl-normal" style="color:#16a34a;">0</b><span>Normal</span></div>
-        <div class="stat-box"><b id="lbl-kendala" style="color:#d97706;">0</b><span>Kendala</span></div>
-        <div class="stat-box"><b id="lbl-rusak" style="color:#dc2626;">0</b><span>Rusak</span></div>
+  <!-- VIEW 2: FORM INPUT PENGURUS ASRAMA -->
+  <div id="view-staff" class="card hidden">
+    <h2 id="staff-title">Input Data Asrama</h2>
+    <div id="staff-last-update" style="font-size:12px; color:#64748b; margin-bottom:10px;"></div>
+
+    <div class="grid-2">
+      <div>
+        <label>Jumlah Tablet Ada</label>
+        <input type="number" id="inp-ada" min="0" value="0" oninput="cekSelisih()">
       </div>
-
-      <label style="margin-top:12px;">Tablet Tambahan yang Dibutuhkan (Isi 0 jika cukup)</label>
-      <input type="number" id="inp-tambahan" min="0" value="0">
-
-      <div class="grid-2" style="margin-top:10px;">
-        <button class="btn-outline" style="margin:0;" onclick="addUnit()">+ Tambah 1 Tablet</button>
-        <button class="btn-outline" style="margin:0;" onclick="bulkAddUnits()">+ Input Banyak Unit</button>
+      <div>
+        <label>Berfungsi Normal</label>
+        <input type="number" id="inp-normal" min="0" value="0" oninput="cekSelisih()">
       </div>
     </div>
 
-    <div id="units-container"></div>
+    <div class="grid-2">
+      <div>
+        <label>Tablet Rusak</label>
+        <input type="number" id="inp-rusak" min="0" value="0" oninput="cekSelisih()">
+      </div>
+      <div>
+        <label>Tablet Ada Kendala</label>
+        <input type="number" id="inp-kendala" min="0" value="0" oninput="cekSelisih()">
+      </div>
+    </div>
+    <div id="warn-selisih" class="warn hidden"></div>
+
+    <label>Rincian Kendala / Kerusakan (No. Tablet & Kendalanya)</label>
+    <textarea id="inp-detail-kendala" rows="3" placeholder="Contoh: Tablet 03 baterai boros, Tablet 07 layar retak..."></textarea>
+
+    <label>Tablet Tambahan yang Dibutuhkan (Isi 0 jika cukup)</label>
+    <input type="number" id="inp-tambahan" min="0" value="0">
+
+    <label>Alasan Membutuhkan Tambahan</label>
+    <textarea id="inp-alasan" rows="2" placeholder="Contoh: Jumlah santri bertambah 3 orang..."></textarea>
+
+    <button class="btn-primary" id="btn-save" onclick="saveDormData()">Simpan Data</button>
+    <button class="btn-outline" onclick="logout()">Kembali</button>
     <div id="staff-msg" class="msg"></div>
   </div>
 
-  <!-- VIEW 3: DASHBOARD ADMIN -->
+  <!-- VIEW 3: DASHBOARD ADMIN (PEMANTAUAN) -->
   <div id="view-admin" class="hidden">
     <div class="card">
-      <h2>Dashboard Admin (Real-Time)</h2>
+      <h2>Pemantauan Admin</h2>
       <div id="admin-global-stats" class="grid-3" style="margin-bottom:12px;"></div>
-      <button class="btn-wa" onclick="shareWhatsApp()">Kirim Laporan ke WhatsApp</button>
+      <button class="btn-wa" onclick="shareWhatsApp()">Kirim Rekap ke WhatsApp</button>
       <div class="grid-2">
-        <button class="btn-outline" onclick="loadDashboard()">Refresh</button>
+        <button class="btn-outline" onclick="loadDashboard()">Refresh Data</button>
         <button class="btn-outline" onclick="logout()">Keluar</button>
       </div>
     </div>
     <div id="admin-dorm-list"></div>
   </div>
 
-</div>
-
-<!-- TOMBOL SIMPAN MELAYANG UNTUK STAF -->
-<div id="staff-sticky" class="sticky-bar hidden">
-  <div>
-    <button class="btn-outline" style="flex:1;" onclick="logout()">Kembali</button>
-    <button class="btn-primary" style="flex:2;" id="btn-save" onclick="saveDormData()">Simpan Data</button>
-  </div>
 </div>
 
 <script>
@@ -119,7 +112,6 @@
   let configList = [];
   let adminHasPin = true;
   let session = { role: '', pin: '' };
-  let units = [];
   let dashboardData = [];
 
   window.onload = async () => {
@@ -134,7 +126,7 @@
       configList.forEach(d => {
         sel.innerHTML += `<option value="${d.name}">${d.name}</option>`;
       });
-      sel.innerHTML += `<option value="ADMIN">Dashboard Admin</option>`;
+      sel.innerHTML += `<option value="ADMIN">Admin (Pemantauan)</option>`;
       togglePinField();
     } catch (e) {
       document.getElementById('login-msg').innerText = 'Gagal terhubung. Pastikan SCRIPT_URL benar.';
@@ -175,10 +167,17 @@
       const res = await postAPI({ action: 'getDormData', asrama: role, pin });
       if (res.status !== 'ok') { msg.innerText = res.message; return; }
       session = { role, pin };
+      const d = res.data;
       document.getElementById('staff-title').innerText = role;
-      document.getElementById('inp-tambahan').value = res.butuhTambahan || 0;
-      units = res.tablets || [];
-      renderUnits();
+      document.getElementById('staff-last-update').innerText = `Terakhir diperbarui: ${d.lastUpdate}`;
+      document.getElementById('inp-ada').value = d.jumlahAda;
+      document.getElementById('inp-normal').value = d.normal;
+      document.getElementById('inp-rusak').value = d.rusak;
+      document.getElementById('inp-kendala').value = d.kendala;
+      document.getElementById('inp-detail-kendala').value = d.detailKendala;
+      document.getElementById('inp-tambahan').value = d.butuhTambahan;
+      document.getElementById('inp-alasan').value = d.alasanTambahan;
+      cekSelisih();
       switchView('staff');
     }
     msg.innerText = '';
@@ -187,90 +186,20 @@
   function switchView(view) {
     document.getElementById('view-login').classList.toggle('hidden', view !== 'login');
     document.getElementById('view-staff').classList.toggle('hidden', view !== 'staff');
-    document.getElementById('staff-sticky').classList.toggle('hidden', view !== 'staff');
     document.getElementById('view-admin').classList.toggle('hidden', view !== 'admin');
   }
 
-  function renderUnits() {
-    const container = document.getElementById('units-container');
-    if (units.length === 0) {
-      container.innerHTML = `<div class="card" style="text-align:center; color:#64748b;">Belum ada unit tablet. Klik <b>+ Input Banyak Unit</b> atau <b>+ Tambah 1 Tablet</b> di atas.</div>`;
+  function cekSelisih() {
+    const ada = Number(document.getElementById('inp-ada').value) || 0;
+    const totalKondisi = (Number(document.getElementById('inp-normal').value) || 0)
+      + (Number(document.getElementById('inp-rusak').value) || 0)
+      + (Number(document.getElementById('inp-kendala').value) || 0);
+    const warn = document.getElementById('warn-selisih');
+    if (ada > 0 && totalKondisi !== ada) {
+      warn.innerText = `Catatan: Total Normal + Rusak + Kendala (${totalKondisi}) belum sama dengan Jumlah Ada (${ada}).`;
+      warn.classList.remove('hidden');
     } else {
-      container.innerHTML = units.map((u, idx) => `
-        <div class="unit-card">
-          <div class="unit-head">
-            <input type="text" value="${u.noTablet}" placeholder="No. Tablet (cth: 01)" onchange="units[${idx}].noTablet = this.value">
-            <button class="btn-del" onclick="removeUnit(${idx})">Hapus</button>
-          </div>
-          <div class="status-group">
-            <button class="st-btn ${u.status === 'Normal' ? 'active-Normal' : ''}" onclick="setStatus(${idx}, 'Normal')">Normal</button>
-            <button class="st-btn ${u.status === 'Kendala' ? 'active-Kendala' : ''}" onclick="setStatus(${idx}, 'Kendala')">Kendala</button>
-            <button class="st-btn ${u.status === 'Rusak' ? 'active-Rusak' : ''}" onclick="setStatus(${idx}, 'Rusak')">Rusak</button>
-          </div>
-          <div class="grid-2">
-            <div>
-              <label style="margin-top:2px;">Headset</label>
-              <select onchange="units[${idx}].headset = this.value">
-                <option value="Baik" ${u.headset === 'Baik' ? 'selected' : ''}>Headset Baik</option>
-                <option value="Rusak" ${u.headset === 'Rusak' ? 'selected' : ''}>Headset Rusak</option>
-                <option value="Tidak Ada" ${u.headset === 'Tidak Ada' ? 'selected' : ''}>Tidak Ada</option>
-              </select>
-            </div>
-            <div>
-              <label style="margin-top:2px;">Charger</label>
-              <select onchange="units[${idx}].charger = this.value">
-                <option value="Baik" ${u.charger === 'Baik' ? 'selected' : ''}>Charger Baik</option>
-                <option value="Rusak" ${u.charger === 'Rusak' ? 'selected' : ''}>Charger Rusak</option>
-                <option value="Tidak Ada" ${u.charger === 'Tidak Ada' ? 'selected' : ''}>Tidak Ada</option>
-              </select>
-            </div>
-          </div>
-          <input type="text" style="margin-top:8px;" value="${u.catatan}" placeholder="Detail kendala / kerusakan (jika ada)..." onchange="units[${idx}].catatan = this.value">
-        </div>
-      `).join('');
-    }
-    updateSummaryBar();
-  }
-
-  function updateSummaryBar() {
-    let normal = 0, kendala = 0, rusak = 0;
-    units.forEach(u => {
-      if (u.status === 'Normal') normal++;
-      else if (u.status === 'Kendala') kendala++;
-      else if (u.status === 'Rusak') rusak++;
-    });
-    document.getElementById('lbl-ada').innerText = units.length;
-    document.getElementById('lbl-normal').innerText = normal;
-    document.getElementById('lbl-kendala').innerText = kendala;
-    document.getElementById('lbl-rusak').innerText = rusak;
-  }
-
-  function setStatus(idx, status) {
-    units[idx].status = status;
-    renderUnits();
-  }
-
-  function addUnit() {
-    const nextNo = String(units.length + 1).padStart(2, '0');
-    units.push({ noTablet: `Tablet ${nextNo}`, status: 'Normal', headset: 'Baik', charger: 'Baik', catatan: '' });
-    renderUnits();
-  }
-
-  function bulkAddUnits() {
-    const jml = parseInt(prompt('Berapa jumlah tablet yang ada?', '10'), 10);
-    if (!jml || jml < 1) return;
-    const startNo = parseInt(prompt('Mulai dari nomor berapa?', String(units.length + 1)), 10) || 1;
-    for (let i = 0; i < jml; i++) {
-      const no = String(startNo + i).padStart(2, '0');
-      units.push({ noTablet: `Tablet ${no}`, status: 'Normal', headset: 'Baik', charger: 'Baik', catatan: '' });
-    }
-    renderUnits();
-  }
-
-  function removeUnit(idx) {
-    if (confirm(`Hapus ${units[idx].noTablet} dari daftar?`)) {
-      units.splice(idx, 1);
-      renderUnits();
+      warn.classList.add('hidden');
     }
   }
 
@@ -284,11 +213,21 @@
       action: 'saveDormData',
       asrama: session.role,
       pin: session.pin,
+      jumlahAda: document.getElementById('inp-ada').value,
+      normal: document.getElementById('inp-normal').value,
+      rusak: document.getElementById('inp-rusak').value,
+      kendala: document.getElementById('inp-kendala').value,
+      detailKendala: document.getElementById('inp-detail-kendala').value,
       butuhTambahan: document.getElementById('inp-tambahan').value,
-      tablets: units
+      alasanTambahan: document.getElementById('inp-alasan').value
     });
 
-    msg.innerText = res.status === 'ok' ? 'Data berhasil disimpan ke Google Sheets!' : res.message;
+    if (res.status === 'ok') {
+      msg.innerText = 'Data berhasil disimpan!';
+      document.getElementById('staff-last-update').innerText = `Terakhir diperbarui: ${res.lastUpdate}`;
+    } else {
+      msg.innerText = res.message;
+    }
     btn.disabled = false;
     btn.innerText = 'Simpan Data';
   }
@@ -302,10 +241,10 @@
   }
 
   function renderDashboard() {
-    let totAda = 0, totNormal = 0, totKendala = 0, totRusak = 0, totTambahan = 0, totHsErr = 0;
+    let totAda = 0, totNormal = 0, totKendala = 0, totRusak = 0, totTambahan = 0;
     dashboardData.forEach(d => {
-      totAda += d.ada; totNormal += d.normal; totKendala += d.kendala;
-      totRusak += d.rusak; totTambahan += d.butuhTambahan; totHsErr += d.hsBermasalah;
+      totAda += d.jumlahAda; totNormal += d.normal;
+      totKendala += d.kendala; totRusak += d.rusak; totTambahan += d.butuhTambahan;
     });
 
     document.getElementById('admin-global-stats').innerHTML = `
@@ -314,41 +253,28 @@
       <div class="stat-box"><b style="color:#d97706;">${totKendala}</b><span>Kendala</span></div>
       <div class="stat-box"><b style="color:#dc2626;">${totRusak}</b><span>Rusak</span></div>
       <div class="stat-box"><b style="color:#2563eb;">${totTambahan}</b><span>Butuh Tambahan</span></div>
-      <div class="stat-box"><b>${totHsErr}</b><span>Headset Bermasalah</span></div>
     `;
 
-    document.getElementById('admin-dorm-list').innerHTML = dashboardData.map(d => {
-      const issueList = d.issues.length
-        ? d.issues.map(i => `<li><b>${i.noTablet}</b>: ${i.status} | HS: ${i.headset}, CH: ${i.charger}${i.catatan ? ` — <i>${i.catatan}</i>` : ''}</li>`).join('')
-        : '<li style="color:#16a34a;">Semua unit & aksesoris berfungsi normal.</li>';
-
-      return `
-        <div class="card">
-          <h3>${d.asrama} <small style="font-weight:400; color:#64748b; font-size:12px;">(${d.lastUpdate})</small></h3>
-          <div style="font-size:13px; margin-bottom:8px;">
-            Total Ada: <b>${d.ada}</b> | Butuh Tambahan: <b style="color:#2563eb;">${d.butuhTambahan}</b><br>
-            Normal: <b style="color:#16a34a;">${d.normal}</b> | Kendala: <b style="color:#d97706;">${d.kendala}</b> | Rusak: <b style="color:#dc2626;">${d.rusak}</b><br>
-            Headset Baik: ${d.hsBaik} | Headset Bermasalah: ${d.hsBermasalah}
-          </div>
-          <ul style="margin:0; padding-left:18px; font-size:13px;">${issueList}</ul>
+    document.getElementById('admin-dorm-list').innerHTML = dashboardData.map(d => `
+      <div class="card">
+        <h3>${d.asrama} <small style="font-weight:400; color:#64748b; font-size:12px;">(${d.lastUpdate})</small></h3>
+        <div style="font-size:14px;">
+          Jumlah Ada: <b>${d.jumlahAda}</b> | Normal: <b style="color:#16a34a;">${d.normal}</b> | Kendala: <b style="color:#d97706;">${d.kendala}</b> | Rusak: <b style="color:#dc2626;">${d.rusak}</b>
         </div>
-      `;
-    }).join('');
+        ${d.detailKendala ? `<div class="info-box"><b>Kendala/Kerusakan:</b><br>${d.detailKendala}</div>` : ''}
+        ${d.butuhTambahan > 0 ? `<div class="info-box" style="border-left-color:#2563eb;"><b>Butuh Tambahan: ${d.butuhTambahan} unit</b>${d.alasanTambahan ? `<br>Alasan: ${d.alasanTambahan}` : ''}</div>` : ''}
+      </div>
+    `).join('');
   }
 
   function shareWhatsApp() {
-    let text = `*REKAP KONDISI TABLET ASRAMA*\n\n`;
+    let text = `*REKAP PENDATAAN TABLET ASRAMA*\n\n`;
     dashboardData.forEach(d => {
-      text += `*${d.asrama}*\n`;
-      text += `• Total Ada: ${d.ada} unit\n`;
-      text += `• Normal: ${d.normal} | Kendala: ${d.kendala} | Rusak: ${d.rusak}\n`;
-      text += `• Butuh Tambahan: ${d.butuhTambahan} unit\n`;
-      text += `• Headset: Baik ${d.hsBaik} | Bermasalah ${d.hsBermasalah}\n`;
-      if (d.issues.length) {
-        text += `• Detail Kendala/Rusak:\n`;
-        d.issues.forEach(i => {
-          text += `  - ${i.noTablet} (${i.status}, HS: ${i.headset})${i.catatan ? ': ' + i.catatan : ''}\n`;
-        });
+      text += `*${d.asrama}* (${d.lastUpdate})\n`;
+      text += `• Ada: ${d.jumlahAda} | Normal: ${d.normal} | Kendala: ${d.kendala} | Rusak: ${d.rusak}\n`;
+      if (d.detailKendala) text += `• Kendala: ${d.detailKendala}\n`;
+      if (d.butuhTambahan > 0) {
+        text += `• Butuh Tambahan: ${d.butuhTambahan} unit${d.alasanTambahan ? ` (${d.alasanTambahan})` : ''}\n`;
       }
       text += `\n`;
     });
