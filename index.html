@@ -7,7 +7,7 @@
   <style>
     :root {
       --primary: #1e3a8a; --bg: #f1f5f9; --card: #ffffff;
-      --baik: #16a34a; --kendala: #d97706; --rusak: #dc2626;
+      --normal: #16a34a; --kendala: #d97706; --rusak: #dc2626;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: #0f172a; padding: 14px; padding-bottom: 80px; }
@@ -23,8 +23,9 @@
     .hidden { display: none; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 
-    .stat-box { background: #eff6ff; padding: 10px; border-radius: 8px; text-align: center; }
+    .stat-box { background: #eff6ff; padding: 10px 6px; border-radius: 8px; text-align: center; }
     .stat-box b { font-size: 18px; color: var(--primary); display: block; }
     .stat-box span { font-size: 11px; color: #475569; }
 
@@ -35,7 +36,7 @@
 
     .status-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
     .st-btn { margin: 0; padding: 8px 4px; font-size: 13px; background: #e2e8f0; color: #334155; border-radius: 6px; }
-    .st-btn.active-Baik { background: var(--baik); color: #fff; }
+    .st-btn.active-Normal { background: var(--normal); color: #fff; }
     .st-btn.active-Kendala { background: var(--kendala); color: #fff; }
     .st-btn.active-Rusak { background: var(--rusak); color: #fff; }
 
@@ -67,14 +68,15 @@
   <div id="view-staff" class="hidden">
     <div class="card">
       <h2 id="staff-title">Asrama</h2>
-      <div class="grid-3">
-        <div class="stat-box">
-          <input type="number" id="inp-target" min="0" style="text-align:center; font-weight:700; padding:4px;" oninput="updateSummaryBar()">
-          <span>Target Kuota</span>
-        </div>
-        <div class="stat-box"><b id="lbl-ada">0</b><span>Tablet Ada</span></div>
-        <div class="stat-box"><b id="lbl-kurang" style="color:#dc2626;">0</b><span>Kurang</span></div>
+      <div class="grid-4">
+        <div class="stat-box"><b id="lbl-ada">0</b><span>Ada</span></div>
+        <div class="stat-box"><b id="lbl-normal" style="color:#16a34a;">0</b><span>Normal</span></div>
+        <div class="stat-box"><b id="lbl-kendala" style="color:#d97706;">0</b><span>Kendala</span></div>
+        <div class="stat-box"><b id="lbl-rusak" style="color:#dc2626;">0</b><span>Rusak</span></div>
       </div>
+
+      <label style="margin-top:12px;">Tablet Tambahan yang Dibutuhkan (Isi 0 jika cukup)</label>
+      <input type="number" id="inp-tambahan" min="0" value="0">
 
       <div class="grid-2" style="margin-top:10px;">
         <button class="btn-outline" style="margin:0;" onclick="addUnit()">+ Tambah 1 Tablet</button>
@@ -111,7 +113,7 @@
 </div>
 
 <script>
-  // GANTI TULISAN DI DALAM TANDA KUTIP DENGAN URL WEB APP (/exec) DARI TAHAP 2
+  // GANTI DENGAN URL WEB APP (/exec) KAMU
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz1g4Eue_72AjSnqFKq9LuJvPJ0UJVGgnk_C4kFy8Rj_T13CDFbau5FDHCnhi5eNQ7_hg/exec';
 
   let configList = [];
@@ -174,7 +176,7 @@
       if (res.status !== 'ok') { msg.innerText = res.message; return; }
       session = { role, pin };
       document.getElementById('staff-title').innerText = role;
-      document.getElementById('inp-target').value = res.target;
+      document.getElementById('inp-tambahan').value = res.butuhTambahan || 0;
       units = res.tablets || [];
       renderUnits();
       switchView('staff');
@@ -201,7 +203,7 @@
             <button class="btn-del" onclick="removeUnit(${idx})">Hapus</button>
           </div>
           <div class="status-group">
-            <button class="st-btn ${u.status === 'Baik' ? 'active-Baik' : ''}" onclick="setStatus(${idx}, 'Baik')">Baik</button>
+            <button class="st-btn ${u.status === 'Normal' ? 'active-Normal' : ''}" onclick="setStatus(${idx}, 'Normal')">Normal</button>
             <button class="st-btn ${u.status === 'Kendala' ? 'active-Kendala' : ''}" onclick="setStatus(${idx}, 'Kendala')">Kendala</button>
             <button class="st-btn ${u.status === 'Rusak' ? 'active-Rusak' : ''}" onclick="setStatus(${idx}, 'Rusak')">Rusak</button>
           </div>
@@ -223,7 +225,7 @@
               </select>
             </div>
           </div>
-          <input type="text" style="margin-top:8px;" value="${u.catatan}" placeholder="Catatan kendala / kerusakan (opsional)..." onchange="units[${idx}].catatan = this.value">
+          <input type="text" style="margin-top:8px;" value="${u.catatan}" placeholder="Detail kendala / kerusakan (jika ada)..." onchange="units[${idx}].catatan = this.value">
         </div>
       `).join('');
     }
@@ -231,10 +233,16 @@
   }
 
   function updateSummaryBar() {
-    const target = Number(document.getElementById('inp-target').value) || 0;
-    const ada = units.length;
-    document.getElementById('lbl-ada').innerText = ada;
-    document.getElementById('lbl-kurang').innerText = Math.max(0, target - ada);
+    let normal = 0, kendala = 0, rusak = 0;
+    units.forEach(u => {
+      if (u.status === 'Normal') normal++;
+      else if (u.status === 'Kendala') kendala++;
+      else if (u.status === 'Rusak') rusak++;
+    });
+    document.getElementById('lbl-ada').innerText = units.length;
+    document.getElementById('lbl-normal').innerText = normal;
+    document.getElementById('lbl-kendala').innerText = kendala;
+    document.getElementById('lbl-rusak').innerText = rusak;
   }
 
   function setStatus(idx, status) {
@@ -244,17 +252,17 @@
 
   function addUnit() {
     const nextNo = String(units.length + 1).padStart(2, '0');
-    units.push({ noTablet: `Tablet ${nextNo}`, status: 'Baik', headset: 'Baik', charger: 'Baik', catatan: '' });
+    units.push({ noTablet: `Tablet ${nextNo}`, status: 'Normal', headset: 'Baik', charger: 'Baik', catatan: '' });
     renderUnits();
   }
 
   function bulkAddUnits() {
-    const jml = parseInt(prompt('Berapa jumlah tablet yang ingin ditambahkan?', '10'), 10);
+    const jml = parseInt(prompt('Berapa jumlah tablet yang ada?', '10'), 10);
     if (!jml || jml < 1) return;
     const startNo = parseInt(prompt('Mulai dari nomor berapa?', String(units.length + 1)), 10) || 1;
     for (let i = 0; i < jml; i++) {
       const no = String(startNo + i).padStart(2, '0');
-      units.push({ noTablet: `Tablet ${no}`, status: 'Baik', headset: 'Baik', charger: 'Baik', catatan: '' });
+      units.push({ noTablet: `Tablet ${no}`, status: 'Normal', headset: 'Baik', charger: 'Baik', catatan: '' });
     }
     renderUnits();
   }
@@ -276,7 +284,7 @@
       action: 'saveDormData',
       asrama: session.role,
       pin: session.pin,
-      target: document.getElementById('inp-target').value,
+      butuhTambahan: document.getElementById('inp-tambahan').value,
       tablets: units
     });
 
@@ -294,32 +302,32 @@
   }
 
   function renderDashboard() {
-    let totAda = 0, totBaik = 0, totKendala = 0, totRusak = 0, totKurang = 0, totHsErr = 0;
+    let totAda = 0, totNormal = 0, totKendala = 0, totRusak = 0, totTambahan = 0, totHsErr = 0;
     dashboardData.forEach(d => {
-      totAda += d.ada; totBaik += d.baik; totKendala += d.kendala;
-      totRusak += d.rusak; totKurang += d.kurang; totHsErr += d.hsBermasalah;
+      totAda += d.ada; totNormal += d.normal; totKendala += d.kendala;
+      totRusak += d.rusak; totTambahan += d.butuhTambahan; totHsErr += d.hsBermasalah;
     });
 
     document.getElementById('admin-global-stats').innerHTML = `
       <div class="stat-box"><b>${totAda}</b><span>Total Ada</span></div>
-      <div class="stat-box"><b style="color:#16a34a;">${totBaik}</b><span>Baik</span></div>
+      <div class="stat-box"><b style="color:#16a34a;">${totNormal}</b><span>Normal</span></div>
       <div class="stat-box"><b style="color:#d97706;">${totKendala}</b><span>Kendala</span></div>
       <div class="stat-box"><b style="color:#dc2626;">${totRusak}</b><span>Rusak</span></div>
-      <div class="stat-box"><b style="color:#dc2626;">${totKurang}</b><span>Kurang</span></div>
+      <div class="stat-box"><b style="color:#2563eb;">${totTambahan}</b><span>Butuh Tambahan</span></div>
       <div class="stat-box"><b>${totHsErr}</b><span>Headset Bermasalah</span></div>
     `;
 
     document.getElementById('admin-dorm-list').innerHTML = dashboardData.map(d => {
       const issueList = d.issues.length
         ? d.issues.map(i => `<li><b>${i.noTablet}</b>: ${i.status} | HS: ${i.headset}, CH: ${i.charger}${i.catatan ? ` — <i>${i.catatan}</i>` : ''}</li>`).join('')
-        : '<li style="color:#16a34a;">Semua unit & aksesoris dalam kondisi baik.</li>';
+        : '<li style="color:#16a34a;">Semua unit & aksesoris berfungsi normal.</li>';
 
       return `
         <div class="card">
           <h3>${d.asrama} <small style="font-weight:400; color:#64748b; font-size:12px;">(${d.lastUpdate})</small></h3>
           <div style="font-size:13px; margin-bottom:8px;">
-            Ada: <b>${d.ada}/${d.target}</b> (Kurang: <b>${d.kurang}</b>)<br>
-            Baik: <b style="color:#16a34a;">${d.baik}</b> | Kendala: <b style="color:#d97706;">${d.kendala}</b> | Rusak: <b style="color:#dc2626;">${d.rusak}</b><br>
+            Total Ada: <b>${d.ada}</b> | Butuh Tambahan: <b style="color:#2563eb;">${d.butuhTambahan}</b><br>
+            Normal: <b style="color:#16a34a;">${d.normal}</b> | Kendala: <b style="color:#d97706;">${d.kendala}</b> | Rusak: <b style="color:#dc2626;">${d.rusak}</b><br>
             Headset Baik: ${d.hsBaik} | Headset Bermasalah: ${d.hsBermasalah}
           </div>
           <ul style="margin:0; padding-left:18px; font-size:13px;">${issueList}</ul>
@@ -332,11 +340,12 @@
     let text = `*REKAP KONDISI TABLET ASRAMA*\n\n`;
     dashboardData.forEach(d => {
       text += `*${d.asrama}*\n`;
-      text += `• Ada: ${d.ada}/${d.target} (Kurang: ${d.kurang})\n`;
-      text += `• Kondisi: Baik ${d.baik} | Kendala ${d.kendala} | Rusak ${d.rusak}\n`;
+      text += `• Total Ada: ${d.ada} unit\n`;
+      text += `• Normal: ${d.normal} | Kendala: ${d.kendala} | Rusak: ${d.rusak}\n`;
+      text += `• Butuh Tambahan: ${d.butuhTambahan} unit\n`;
       text += `• Headset: Baik ${d.hsBaik} | Bermasalah ${d.hsBermasalah}\n`;
       if (d.issues.length) {
-        text += `• Detail Bermasalah:\n`;
+        text += `• Detail Kendala/Rusak:\n`;
         d.issues.forEach(i => {
           text += `  - ${i.noTablet} (${i.status}, HS: ${i.headset})${i.catatan ? ': ' + i.catatan : ''}\n`;
         });
