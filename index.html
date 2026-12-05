@@ -4,53 +4,302 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pendataan Tablet Asrama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --primary: #1e3a8a; --bg: #f1f5f9; --card: #ffffff; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: #0f172a; padding: 14px; }
-    .container { max-width: 540px; margin: 0 auto; }
-    .card { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 14px; }
-    h2, h3 { margin: 0 0 12px; color: var(--primary); }
-    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; color: #334155; }
-    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+    :root {
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --accent: #b45309;
+      --gold: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --ok: #15803d;
+      --warn: #b45309;
+      --err: #b91c1c;
+      --blue: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%);
+      color: var(--text);
+      padding: 20px 14px 40px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Hero Header Halaman Utama */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 130px;
+      height: 130px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+    }
+
+    .hero-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+      font-weight: 400;
+    }
+
+    /* Card Umum */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin: 14px 0 6px;
+      letter-spacing: 0.2px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text);
+      background: #f8fafc;
+      transition: all 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #1e3a8a;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    }
+
     textarea { resize: vertical; }
-    button { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-outline { background: #e2e8f0; color: #1e293b; }
-    .btn-wa { background: #25d366; color: #fff; }
+
+    button {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.22);
+    }
+
+    .btn-outline {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.22);
+    }
+
     .hidden { display: none; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat-box { background: #eff6ff; padding: 10px 6px; border-radius: 8px; text-align: center; }
-    .stat-box b { font-size: 18px; color: var(--primary); display: block; }
-    .stat-box span { font-size: 11px; color: #475569; }
-    .info-box { background: #f8fafc; border-left: 3px solid var(--primary); padding: 8px 10px; border-radius: 6px; margin-top: 8px; font-size: 13px; }
-    .warn { color: #d97706; font-size: 12px; margin-top: 6px; font-weight: 600; }
-    .msg { text-align: center; font-size: 13px; font-weight: 600; margin-top: 10px; }
+
+    /* Stat Box */
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 12px 8px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .stat-box b {
+      font-size: 20px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .stat-box span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .dorm-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #f1f5f9;
+      color: var(--navy);
+    }
+
+    .badge-ok { background: #dcfce7; color: var(--ok); }
+    .badge-warn { background: #fef3c7; color: var(--warn); }
+    .badge-err { background: #fee2e2; color: var(--err); }
+
+    .info-box {
+      background: #f8fafc;
+      border-left: 3px solid #1e3a8a;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .warn {
+      background: #fef3c7;
+      color: var(--warn);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .msg {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+      color: #1e3a8a;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 18px;
+    }
   </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- VIEW 1: LOGIN -->
-  <div id="view-login" class="card">
-    <h2>Pendataan Tablet Asrama</h2>
-    <label>Pilih Asrama / Admin</label>
-    <select id="login-role" onchange="togglePinField()">
-      <option value="">Memuat daftar...</option>
-    </select>
-    <div id="pin-wrapper">
-      <label>Masukkan PIN</label>
-      <input type="password" id="login-pin" inputmode="numeric" placeholder="Masukkan PIN">
+  <!-- VIEW 1: HALAMAN UTAMA (LOGIN) -->
+  <div id="view-login">
+    <div class="hero">
+      <div class="hero-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+      </div>
+      <h1>Pendataan Tablet Asrama</h1>
+      <p>Sistem Monitoring & Pelaporan Kondisi Perangkat</p>
     </div>
-    <button class="btn-primary" onclick="doLogin()">Masuk</button>
-    <div id="login-msg" class="msg"></div>
+
+    <div class="card">
+      <div class="section-title">Akses Portal</div>
+      <div class="section-sub">Pilih asrama untuk memperbarui data, atau masuk sebagai Admin untuk pemantauan.</div>
+
+      <label for="login-role">Pilih Asrama / Admin</label>
+      <select id="login-role" onchange="togglePinField()">
+        <option value="">Memuat daftar...</option>
+      </select>
+
+      <div id="pin-wrapper">
+        <label for="login-pin">PIN Akses</label>
+        <input type="password" id="login-pin" inputmode="numeric" placeholder="Masukkan PIN">
+      </div>
+
+      <button class="btn-primary" onclick="doLogin()">Masuk ke Sistem</button>
+      <div id="login-msg" class="msg"></div>
+    </div>
+
+    <div class="footer-note">Terhubung otomatis dengan Google Sheets</div>
   </div>
 
   <!-- VIEW 2: FORM INPUT PENGURUS ASRAMA -->
   <div id="view-staff" class="card hidden">
-    <h2 id="staff-title">Input Data Asrama</h2>
-    <div id="staff-last-update" style="font-size:12px; color:#64748b; margin-bottom:10px;"></div>
+    <div class="section-title" id="staff-title">Input Data Asrama</div>
+    <div class="section-sub" id="staff-last-update"></div>
 
     <div class="grid-2">
       <div>
@@ -75,7 +324,7 @@
     </div>
     <div id="warn-selisih" class="warn hidden"></div>
 
-    <label>Rincian Kendala / Kerusakan (No. Tablet & Kendalanya)</label>
+    <label>Rincian Kendala / Kerusakan</label>
     <textarea id="inp-detail-kendala" rows="3" placeholder="Contoh: Tablet 03 baterai boros, Tablet 07 layar retak..."></textarea>
 
     <label>Tablet Tambahan yang Dibutuhkan (Isi 0 jika cukup)</label>
@@ -84,16 +333,17 @@
     <label>Alasan Membutuhkan Tambahan</label>
     <textarea id="inp-alasan" rows="2" placeholder="Contoh: Jumlah santri bertambah 3 orang..."></textarea>
 
-    <button class="btn-primary" id="btn-save" onclick="saveDormData()">Simpan Data</button>
-    <button class="btn-outline" onclick="logout()">Kembali</button>
+    <button class="btn-primary" id="btn-save" onclick="saveDormData()">Simpan Perubahan</button>
+    <button class="btn-outline" onclick="logout()">Kembali ke Halaman Utama</button>
     <div id="staff-msg" class="msg"></div>
   </div>
 
   <!-- VIEW 3: DASHBOARD ADMIN (PEMANTAUAN) -->
   <div id="view-admin" class="hidden">
     <div class="card">
-      <h2>Pemantauan Admin</h2>
-      <div id="admin-global-stats" class="grid-3" style="margin-bottom:12px;"></div>
+      <div class="section-title">Pemantauan Admin</div>
+      <div class="section-sub">Rekapitulasi kondisi tablet seluruh asrama secara real-time.</div>
+      <div id="admin-global-stats" class="grid-3" style="margin-bottom:14px;"></div>
       <button class="btn-wa" onclick="shareWhatsApp()">Kirim Rekap ke WhatsApp</button>
       <div class="grid-2">
         <button class="btn-outline" onclick="loadDashboard()">Refresh Data</button>
@@ -229,7 +479,7 @@
       msg.innerText = res.message;
     }
     btn.disabled = false;
-    btn.innerText = 'Simpan Data';
+    btn.innerText = 'Simpan Perubahan';
   }
 
   async function loadDashboard() {
@@ -248,21 +498,25 @@
     });
 
     document.getElementById('admin-global-stats').innerHTML = `
-      <div class="stat-box"><b>${totAda}</b><span>Total Ada</span></div>
-      <div class="stat-box"><b style="color:#16a34a;">${totNormal}</b><span>Normal</span></div>
-      <div class="stat-box"><b style="color:#d97706;">${totKendala}</b><span>Kendala</span></div>
-      <div class="stat-box"><b style="color:#dc2626;">${totRusak}</b><span>Rusak</span></div>
-      <div class="stat-box"><b style="color:#2563eb;">${totTambahan}</b><span>Butuh Tambahan</span></div>
+      <div class="stat-box"><b style="color:#0f172a;">${totAda}</b><span>Total Ada</span></div>
+      <div class="stat-box"><b style="color:#15803d;">${totNormal}</b><span>Normal</span></div>
+      <div class="stat-box"><b style="color:#b45309;">${totKendala}</b><span>Kendala</span></div>
+      <div class="stat-box"><b style="color:#b91c1c;">${totRusak}</b><span>Rusak</span></div>
+      <div class="stat-box"><b style="color:#1d4ed8;">${totTambahan}</b><span>Tambahan</span></div>
     `;
 
     document.getElementById('admin-dorm-list').innerHTML = dashboardData.map(d => `
       <div class="card">
-        <h3>${d.asrama} <small style="font-weight:400; color:#64748b; font-size:12px;">(${d.lastUpdate})</small></h3>
-        <div style="font-size:14px;">
-          Jumlah Ada: <b>${d.jumlahAda}</b> | Normal: <b style="color:#16a34a;">${d.normal}</b> | Kendala: <b style="color:#d97706;">${d.kendala}</b> | Rusak: <b style="color:#dc2626;">${d.rusak}</b>
+        <div class="section-title">${d.asrama}</div>
+        <div class="section-sub" style="margin-bottom:8px;">Update: ${d.lastUpdate}</div>
+        <div class="dorm-badges">
+          <span class="badge">Ada: ${d.jumlahAda}</span>
+          <span class="badge badge-ok">Normal: ${d.normal}</span>
+          <span class="badge badge-warn">Kendala: ${d.kendala}</span>
+          <span class="badge badge-err">Rusak: ${d.rusak}</span>
         </div>
         ${d.detailKendala ? `<div class="info-box"><b>Kendala/Kerusakan:</b><br>${d.detailKendala}</div>` : ''}
-        ${d.butuhTambahan > 0 ? `<div class="info-box" style="border-left-color:#2563eb;"><b>Butuh Tambahan: ${d.butuhTambahan} unit</b>${d.alasanTambahan ? `<br>Alasan: ${d.alasanTambahan}` : ''}</div>` : ''}
+        ${d.butuhTambahan > 0 ? `<div class="info-box" style="border-left-color:#1d4ed8;"><b>Butuh Tambahan: ${d.butuhTambahan} unit</b>${d.alasanTambahan ? `<br>Alasan: ${d.alasanTambahan}` : ''}</div>` : ''}
       </div>
     `).join('');
   }
