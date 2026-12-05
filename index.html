@@ -181,13 +181,6 @@
     .stat-box b { font-size: 20px; font-weight: 700; display: block; margin-bottom: 2px; }
     .stat-box span { font-size: 11px; color: var(--muted); font-weight: 500; }
 
-    .dorm-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; background: #eef4f8; color: var(--iznik-dark); }
-    .badge-ok { background: #dcfce7; color: var(--ok); }
-    .badge-warn { background: #fef3c7; color: var(--warn); }
-    .badge-err { background: #fee2e2; color: var(--err); }
-
-    .info-box { background: #fdfbf7; border-left: 3px solid var(--tulip); padding: 10px 12px; border-radius: 8px; margin-top: 10px; font-size: 13px; line-height: 1.5; }
     .warn { background: #fef3c7; color: var(--warn); padding: 8px 12px; border-radius: 10px; font-size: 12px; margin-top: 10px; font-weight: 600; }
     .msg { text-align: center; font-size: 13px; font-weight: 600; margin-top: 12px; color: var(--iznik-blue); }
     .footer-note { text-align: center; font-size: 11px; color: #847a6a; margin-top: 18px; }
@@ -206,98 +199,6 @@
       margin-bottom: 14px;
     }
 
-    /* OVERLAY ANIMASI */
-    .anim-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: radial-gradient(circle at center, rgba(11, 45, 72, 0.96), rgba(5, 20, 36, 0.98));
-      backdrop-filter: blur(8px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      text-align: center;
-      padding: 24px;
-      animation: overlayFadeIn 0.25s ease forwards;
-    }
-
-    @keyframes overlayFadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-    .iznik-star-wrap {
-      position: relative;
-      width: 110px;
-      height: 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    .iznik-star-outer {
-      position: absolute;
-      inset: 0;
-      animation: spinSlow 4s linear infinite;
-      filter: drop-shadow(0 0 14px rgba(212, 163, 89, 0.7));
-    }
-
-    .iznik-star-inner { animation: pulseScale 1.2s ease-in-out infinite; }
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes pulseScale { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.12); opacity: 1; } }
-
-    .anim-title { font-family: 'Cinzel', Georgia, serif; font-size: 20px; font-weight: 700; color: #f6d58e; letter-spacing: 1px; margin: 0 0 6px; }
-    .anim-sub { font-size: 13px; color: #cbd5e1; margin: 0; }
-
-    .save-badge-wrap {
-      position: relative;
-      width: 110px;
-      height: 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    .save-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 2px solid rgba(212, 163, 89, 0.7);
-      animation: rippleOut 1.1s ease-out infinite;
-    }
-
-    @keyframes rippleOut { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(1.55); opacity: 0; } }
-
-    .save-circle {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #15803d, #0e7490);
-      border: 2.5px solid #f6d58e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 28px rgba(212, 163, 89, 0.55);
-      animation: popBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes popBounce { 0% { transform: scale(0.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-
-    .check-path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawCheck 0.55s 0.25s ease forwards; }
-    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
-
-    .sparkle {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #f6d58e;
-      box-shadow: 0 0 10px #f6d58e;
-      animation: burst 0.9s ease-out forwards;
-    }
-
-    @keyframes burst { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; } }
     /* === TAMPILAN RINGKASAN RAPI === */
     .report-header {
       display: flex;
@@ -330,19 +231,9 @@
       padding: 8px 4px;
       text-align: center;
     }
-    .mini-stat b {
-      display: block;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-    .mini-stat span {
-      display: block;
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 2px;
-      font-weight: 600;
-    }
+    .mini-stat b { display: block; font-size: 16px; font-weight: 700; line-height: 1.2; }
+    .mini-stat span { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
     .report-block {
       background: #fdfbf7;
       border: 1px solid var(--border);
@@ -361,21 +252,10 @@
       justify-content: space-between;
       align-items: center;
     }
-    .tablet-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .tablet-table tr {
-      border-bottom: 1px dashed #e5dccb;
-    }
-    .tablet-table tr:last-child {
-      border-bottom: none;
-    }
-    .tablet-table td {
-      padding: 7px 4px;
-      vertical-align: middle;
-    }
+    .tablet-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .tablet-table tr { border-bottom: 1px dashed #e5dccb; }
+    .tablet-table tr:last-child { border-bottom: none; }
+    .tablet-table td { padding: 7px 4px; vertical-align: middle; }
     .tablet-no-pill {
       display: inline-block;
       background: #eef4f8;
@@ -386,11 +266,8 @@
       border-radius: 8px;
       white-space: nowrap;
     }
-    .tablet-pic {
-      text-align: right;
-      color: var(--text);
-      font-weight: 500;
-    }
+    .tablet-pic { text-align: right; color: var(--text); font-weight: 500; }
+
     .detail-row {
       display: flex;
       align-items: flex-start;
@@ -400,21 +277,13 @@
       font-size: 13px;
       line-height: 1.4;
     }
-    .detail-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    .tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
     .tag-err { background: #fee2e2; color: var(--err); }
     .tag-warn { background: #fef3c7; color: var(--warn); }
     .tag-info { background: #e0f2fe; color: var(--bosphorus); }
+
     .need-box {
       background: #f0f7fa;
       border: 1px solid #cce3ed;
@@ -426,6 +295,54 @@
     @media (max-width: 420px) {
       .mini-stats { grid-template-columns: repeat(3, 1fr); }
     }
+
+    /* === OVERLAY ANIMASI === */
+    .anim-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, rgba(11, 45, 72, 0.96), rgba(5, 20, 36, 0.98));
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-align: center;
+      padding: 24px;
+      animation: overlayFadeIn 0.25s ease forwards;
+    }
+    @keyframes overlayFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .iznik-star-wrap { position: relative; width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+    .iznik-star-outer { position: absolute; inset: 0; animation: spinSlow 4s linear infinite; filter: drop-shadow(0 0 14px rgba(212, 163, 89, 0.7)); }
+    .iznik-star-inner { animation: pulseScale 1.2s ease-in-out infinite; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes pulseScale { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.12); opacity: 1; } }
+
+    .anim-title { font-family: 'Cinzel', Georgia, serif; font-size: 20px; font-weight: 700; color: #f6d58e; letter-spacing: 1px; margin: 0 0 6px; }
+    .anim-sub { font-size: 13px; color: #cbd5e1; margin: 0; }
+
+    .save-badge-wrap { position: relative; width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+    .save-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(212, 163, 89, 0.7); animation: rippleOut 1.1s ease-out infinite; }
+    @keyframes rippleOut { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(1.55); opacity: 0; } }
+
+    .save-circle {
+      width: 84px; height: 84px; border-radius: 50%;
+      background: linear-gradient(135deg, #15803d, #0e7490);
+      border: 2.5px solid #f6d58e;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 28px rgba(212, 163, 89, 0.55);
+      animation: popBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popBounce { 0% { transform: scale(0.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+    .check-path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawCheck 0.55s 0.25s ease forwards; }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+    .sparkle { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #f6d58e; box-shadow: 0 0 10px #f6d58e; animation: burst 0.9s ease-out forwards; }
+    @keyframes burst { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; } }
+
     /* === POP-UP VALIDASI === */
     .modal-overlay {
       position: fixed;
@@ -450,30 +367,10 @@
       box-shadow: 0 18px 40px rgba(11, 45, 72, 0.3);
       animation: popBounce 0.3s ease;
     }
-    .modal-title {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--tulip);
-      margin: 0 0 6px;
-    }
-    .modal-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-    .modal-list {
-      margin: 0 0 16px;
-      padding-left: 18px;
-      font-size: 13px;
-      color: var(--text);
-      line-height: 1.55;
-      max-height: 240px;
-      overflow-y: auto;
-    }
-    .modal-list li {
-      margin-bottom: 6px;
-    }
+    .modal-title { font-family: 'Cinzel', Georgia, serif; font-size: 17px; font-weight: 700; color: var(--tulip); margin: 0 0 6px; }
+    .modal-sub { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+    .modal-list { margin: 0 0 16px; padding-left: 18px; font-size: 13px; color: var(--text); line-height: 1.55; max-height: 240px; overflow-y: auto; }
+    .modal-list li { margin-bottom: 6px; }
   </style>
 </head>
 <body>
@@ -508,7 +405,7 @@
   <p class="anim-sub">Rapor özeti hazırlanıyor...</p>
 </div>
 
-  <!-- POP-UP UYARI (VALIDASYON) -->
+<!-- POP-UP UYARI (VALIDASYON) -->
 <div id="modal-error" class="modal-overlay hidden">
   <div class="modal-box">
     <div class="modal-title">Eksik veya Hatalı Bilgi</div>
@@ -517,6 +414,7 @@
     <button class="btn-primary" style="margin-top:0;" onclick="closeErrorModal()">Tamam, Düzenle</button>
   </div>
 </div>
+
 <div class="container">
 
   <!-- VIEW 1: ANA SAYFA (GİRİŞ) -->
@@ -557,7 +455,6 @@
     <div class="section-title" id="staff-title">Yurt Veri Girişi</div>
     <div class="section-sub" id="staff-last-update"></div>
 
-    <!-- 1. TABLET SAYISI VE DURUMU -->
     <div class="sub-heading">1. Tablet Sayısı ve Durumu</div>
     <div class="grid-2">
       <div>
@@ -565,7 +462,7 @@
         <input type="number" id="inp-ada" min="0" value="0" oninput="onJumlahAdaChange()">
       </div>
       <div>
-        <label>Çalışan</label>
+        <label>Sorunsuz Çalışan</label>
         <input type="number" id="inp-normal" min="0" value="0" oninput="cekSelisih()">
       </div>
     </div>
@@ -581,19 +478,16 @@
     </div>
     <div id="warn-selisih" class="warn hidden"></div>
 
-    <!-- 2. TABLET NO VE SORUMLU LİSTESİ -->
     <div id="sec-tablets" class="hidden">
       <div class="sub-heading">2. Tablet No ve Sorumlu Kişi Listesi</div>
       <div id="tablets-list"></div>
     </div>
 
-    <!-- 3. ARIZALI / SORUNLU TABLET SEÇİMİ -->
     <div id="sec-issues" class="hidden">
       <div class="sub-heading">3. Arızalı / Sorunlu Tabletleri Seçin</div>
       <div id="issues-list"></div>
     </div>
 
-    <!-- 4. KULAKLIK TAKİBİ -->
     <div class="sub-heading">4. Kulaklık Takibi</div>
     <div class="grid-2">
       <div>
@@ -609,7 +503,6 @@
       <div id="hs-kurang-list"></div>
     </div>
 
-    <!-- 5. EK TABLET İHTİYACI -->
     <div class="sub-heading">5. Ek Tablet İhtiyacı</div>
     <label>İhtiyaç Duyulan Ek Tablet Sayısı (Yeterliyse 0 yazın)</label>
     <input type="number" id="inp-tambahan" min="0" value="0">
@@ -739,488 +632,4 @@
     const msg = document.getElementById('login-msg');
     if (!role) return;
 
-    msg.innerText = 'Doğrulanıyor...';
-    if (role === 'ADMIN') {
-      const res = await postAPI({ action: 'getDashboard', pin });
-      if (res.status !== 'ok') { msg.innerText = res.message; return; }
-      session = { role, pin };
-      dashboardData = res.summary;
-      msg.innerText = '';
-      playLoginAnimation('Hoş Geldiniz, Yönetici', 'İzleme paneli hazırlanıyor...', () => {
-        renderDashboard();
-        switchView('admin');
-      });
-    } else {
-      const res = await postAPI({ action: 'getDormData', asrama: role, pin });
-      if (res.status !== 'ok') { msg.innerText = res.message; return; }
-      session = { role, pin };
-      const d = res.data;
-
-      document.getElementById('staff-title').innerText = role;
-      document.getElementById('staff-last-update').innerText = `Son güncelleme: ${d.lastUpdate}`;
-      document.getElementById('inp-ada').value = d.jumlahAda;
-      document.getElementById('inp-normal').value = d.normal;
-      document.getElementById('inp-rusak').value = d.rusak;
-      document.getElementById('inp-kendala').value = d.kendala;
-      document.getElementById('inp-hs-total').value = d.jumlahAda;
-      document.getElementById('inp-hs-ada').value = d.headsetAda;
-      document.getElementById('inp-tambahan').value = d.butuhTambahan;
-      document.getElementById('inp-alasan').value = d.alasanTambahan;
-
-      tablets = d.tablets || [];
-      issueItems = d.issueItems || [];
-      headsetIssues = d.headsetIssues || [];
-
-      syncTabletsArray();
-      renderTabletsList();
-      syncIssuesArray();
-      renderIssuesList();
-      syncHeadsetArray();
-      renderHeadsetList();
-      cekSelisih();
-
-      msg.innerText = '';
-      playLoginAnimation('Hoş Geldiniz', `${role} verileri açılıyor...`, () => {
-        switchView('staff');
-      });
-    }
-  }
-
-  function switchView(view) {
-    document.getElementById('view-login').classList.toggle('hidden', view !== 'login');
-    document.getElementById('view-staff').classList.toggle('hidden', view !== 'staff');
-    document.getElementById('view-staff-result').classList.toggle('hidden', view !== 'staff-result');
-    document.getElementById('view-admin').classList.toggle('hidden', view !== 'admin');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function onJumlahAdaChange() {
-    const ada = Math.max(0, Number(document.getElementById('inp-ada').value) || 0);
-    document.getElementById('inp-hs-total').value = ada;
-    syncTabletsArray();
-    renderTabletsList();
-    renderIssuesList();
-    syncHeadsetArray();
-    renderHeadsetList();
-    cekSelisih();
-  }
-
-  function syncTabletsArray() {
-    const ada = Math.max(0, Number(document.getElementById('inp-ada').value) || 0);
-    while (tablets.length < ada) {
-      const no = String(tablets.length + 1).padStart(2, '0');
-      tablets.push({ no: `Tablet ${no}`, pic: '' });
-    }
-    if (tablets.length > ada) tablets = tablets.slice(0, ada);
-  }
-
-  function renderTabletsList() {
-    const sec = document.getElementById('sec-tablets');
-    const container = document.getElementById('tablets-list');
-    if (tablets.length === 0) {
-      sec.classList.add('hidden');
-      container.innerHTML = '';
-      return;
-    }
-    sec.classList.remove('hidden');
-    container.innerHTML = tablets.map((t, i) => `
-      <div class="unit-row">
-        <input type="text" value="${escapeHtml(t.no)}" placeholder="Tablet No" oninput="updateTabletField(${i}, 'no', this.value)">
-        <input type="text" value="${escapeHtml(t.pic)}" placeholder="Sorumlu Kişi" oninput="updateTabletField(${i}, 'pic', this.value)">
-      </div>
-    `).join('');
-  }
-
-  function updateTabletField(idx, field, val) {
-    tablets[idx][field] = val;
-    document.querySelectorAll('.issue-tablet-select').forEach((sel, i) => {
-      const cur = issueItems[i] ? issueItems[i].noTablet : '';
-      sel.innerHTML = buildTabletOptions(cur);
-    });
-  }
-
-  function buildTabletOptions(selectedVal) {
-    let opts = `<option value="">-- Tablet No Seçin --</option>`;
-    tablets.forEach(t => {
-      const label = t.pic ? `${t.no} (${t.pic})` : t.no;
-      const sel = t.no === selectedVal ? 'selected' : '';
-      opts += `<option value="${escapeHtml(t.no)}" ${sel}>${escapeHtml(label)}</option>`;
-    });
-    return opts;
-  }
-
-  function onIssueCountChange() {
-    syncIssuesArray();
-    renderIssuesList();
-    cekSelisih();
-  }
-
-  function syncIssuesArray() {
-    const jmlRusak = Math.max(0, Number(document.getElementById('inp-rusak').value) || 0);
-    const jmlKendala = Math.max(0, Number(document.getElementById('inp-kendala').value) || 0);
-
-    const oldRusak = issueItems.filter(x => x.tipe === 'Arızalı' || x.tipe === 'Rusak');
-    const oldKendala = issueItems.filter(x => x.tipe === 'Sorunlu' || x.tipe === 'Kendala');
-
-    const newRusak = [];
-    for (let i = 0; i < jmlRusak; i++) {
-      const prev = oldRusak[i];
-      newRusak.push(prev ? { ...prev, tipe: 'Arızalı' } : { tipe: 'Arızalı', noTablet: '', keterangan: '' });
-    }
-    const newKendala = [];
-    for (let i = 0; i < jmlKendala; i++) {
-      const prev = oldKendala[i];
-      newKendala.push(prev ? { ...prev, tipe: 'Sorunlu' } : { tipe: 'Sorunlu', noTablet: '', keterangan: '' });
-    }
-    issueItems = [...newRusak, ...newKendala];
-  }
-
-  function renderIssuesList() {
-    const sec = document.getElementById('sec-issues');
-    const container = document.getElementById('issues-list');
-    if (issueItems.length === 0) {
-      sec.classList.add('hidden');
-      container.innerHTML = '';
-      return;
-    }
-    sec.classList.remove('hidden');
-    container.innerHTML = issueItems.map((item, i) => `
-      <div class="dynamic-box ${item.tipe === 'Sorunlu' ? 'kendala' : ''}">
-        <div class="dynamic-title">${item.tipe} Tablet #${i + 1}</div>
-        <select class="issue-tablet-select" onchange="issueItems[${i}].noTablet = this.value">
-          ${buildTabletOptions(item.noTablet)}
-        </select>
-        <input type="text" style="margin-top:8px;" value="${escapeHtml(item.keterangan)}"
-          placeholder="${item.tipe === 'Arızalı' ? 'Arıza detayını yazın...' : 'Sorun detayını yazın...'}"
-          oninput="issueItems[${i}].keterangan = this.value">
-      </div>
-    `).join('');
-  }
-
-  function onHeadsetChange() {
-    syncHeadsetArray();
-    renderHeadsetList();
-  }
-
-  function syncHeadsetArray() {
-    const total = Math.max(0, Number(document.getElementById('inp-ada').value) || 0);
-    const ada = Math.max(0, Number(document.getElementById('inp-hs-ada').value) || 0);
-    const kurang = Math.max(0, total - ada);
-
-    while (headsetIssues.length < kurang) {
-      headsetIssues.push({ status: 'Kayıp', keterangan: '' });
-    }
-    if (headsetIssues.length > kurang) headsetIssues = headsetIssues.slice(0, kurang);
-  }
-
-  function renderHeadsetList() {
-    const sec = document.getElementById('sec-hs-kurang');
-    const container = document.getElementById('hs-kurang-list');
-    if (headsetIssues.length === 0) {
-      sec.classList.add('hidden');
-      container.innerHTML = '';
-      return;
-    }
-    sec.classList.remove('hidden');
-    container.innerHTML = headsetIssues.map((h, i) => {
-      const st = h.status === 'Rusak' ? 'Arızalı' : (h.status === 'Hilang' ? 'Kayıp' : h.status);
-      headsetIssues[i].status = st;
-      return `
-        <div class="dynamic-box headset">
-          <div class="dynamic-title">Eksik Kulaklık #${i + 1}</div>
-          <select onchange="updateHeadsetStatus(${i}, this.value)">
-            <option value="Kayıp" ${st === 'Kayıp' ? 'selected' : ''}>Kayıp</option>
-            <option value="Arızalı" ${st === 'Arızalı' ? 'selected' : ''}>Arızalı</option>
-          </select>
-          <input type="text" class="${st === 'Arızalı' ? '' : 'hidden'}" style="margin-top:8px;"
-            value="${escapeHtml(h.keterangan)}"
-            placeholder="Kulaklıktaki arızayı yazın..."
-            oninput="headsetIssues[${i}].keterangan = this.value">
-        </div>
-      `;
-    }).join('');
-  }
-
-  function updateHeadsetStatus(idx, val) {
-    headsetIssues[idx].status = val;
-    if (val !== 'Arızalı') headsetIssues[idx].keterangan = '';
-    renderHeadsetList();
-  }
-
-  function cekSelisih() {
-    const ada = Number(document.getElementById('inp-ada').value) || 0;
-    const totalKondisi = (Number(document.getElementById('inp-normal').value) || 0)
-      + (Number(document.getElementById('inp-rusak').value) || 0)
-      + (Number(document.getElementById('inp-kendala').value) || 0);
-    const warn = document.getElementById('warn-selisih');
-    if (ada > 0 && totalKondisi !== ada) {
-      warn.innerText = `Not: Sorunsuz + Arızalı + Sorunlu toplamı (${totalKondisi}), Mevcut Tablet sayısıyla (${ada}) eşleşmiyor.`;
-      warn.classList.remove('hidden');
-    } else {
-      warn.classList.add('hidden');
-    }
-  }
-
-  function showErrorModal(errors) {
-    const list = document.getElementById('modal-error-list');
-    list.innerHTML = errors.map(err => `<li>${escapeHtml(err)}</li>`).join('');
-    document.getElementById('modal-error').classList.remove('hidden');
-  }
-
-  function closeErrorModal() {
-    document.getElementById('modal-error').classList.add('hidden');
-  }
-
-  function validateForm() {
-    const errors = [];
-
-    const adaRaw = document.getElementById('inp-ada').value.trim();
-    const normalRaw = document.getElementById('inp-normal').value.trim();
-    const rusakRaw = document.getElementById('inp-rusak').value.trim();
-    const kendalaRaw = document.getElementById('inp-kendala').value.trim();
-    const hsAdaRaw = document.getElementById('inp-hs-ada').value.trim();
-
-    const ada = Number(adaRaw) || 0;
-    const normal = Number(normalRaw) || 0;
-    const rusak = Number(rusakRaw) || 0;
-    const kendala = Number(kendalaRaw) || 0;
-    const hsAda = Number(hsAdaRaw) || 0;
-    const tambahan = Number(document.getElementById('inp-tambahan').value) || 0;
-    const alasan = document.getElementById('inp-alasan').value.trim();
-
-    // 1. Cek kesesuaian total tablet (Sorunsuz + Arızalı + Sorunlu === Mevcut)
-    const totalKondisi = normal + rusak + kendala;
-    if (adaRaw === '' || normalRaw === '' || rusakRaw === '' || kendalaRaw === '') {
-      errors.push('Mevcut, Sorunsuz, Arızalı ve Sorunlu tablet sayıları boş bırakılamaz.');
-    } else if (totalKondisi !== ada) {
-      errors.push(`Sorunsuz (${normal}) + Arızalı (${rusak}) + Sorunlu (${kendala}) toplamı (${totalKondisi}), Mevcut Tablet sayısıyla (${ada}) eşleşmiyor.`);
-    }
-
-    // 2. Cek Mevcut Kulaklık Sayısı
-    if (hsAdaRaw === '') {
-      errors.push('Mevcut Kulaklık Sayısı alanı zorunludur.');
-    } else if (hsAda < 0 || hsAda > ada) {
-      errors.push(`Mevcut Kulaklık Sayısı (${hsAda}), 0 ile Mevcut Tablet sayısı (${ada}) arasında olmalıdır.`);
-    }
-
-    // 3. Cek semua kolom Tablet No & Sorumlu Kişi yang muncul
-    tablets.forEach((t, i) => {
-      if (!String(t.no || '').trim() || !String(t.pic || '').trim()) {
-        errors.push(`Tablet Listesi #${i + 1}: Tablet No ve Sorumlu Kişi alanları doldurulmalıdır.`);
-      }
-    });
-
-    // 4. Cek semua dropdown & detail Tablet Arızalı / Sorunlu yang muncul
-    issueItems.forEach((item, i) => {
-      if (!String(item.noTablet || '').trim() || !String(item.keterangan || '').trim()) {
-        errors.push(`${item.tipe} Tablet #${i + 1}: Tablet seçimi ve detay açıklaması zorunludur.`);
-      }
-    });
-
-    // 5. Cek detail Kulaklık Arızalı yang muncul
-    headsetIssues.forEach((h, i) => {
-      if (h.status === 'Arızalı' && !String(h.keterangan || '').trim()) {
-        errors.push(`Eksik Kulaklık #${i + 1}: "Arızalı" seçildiği için arıza detayı yazılmalıdır.`);
-      }
-    });
-
-    // 6. Pengecualian Ek İhtiyaç: wajib isi alasan hanya jika > 0
-    if (tambahan > 0 && !alasan) {
-      errors.push(`Ek İhtiyaç (${tambahan} adet) girildiği için "Ek Tablet İhtiyaç Nedeni" doldurulmalıdır.`);
-    }
-
-    return errors;
-  }
-
-  async function saveDormData() {
-    const errors = validateForm();
-    if (errors.length > 0) {
-      showErrorModal(errors);
-      return; // Hentikan proses simpan
-    }
-
-    const btn = document.getElementById('btn-save');
-    const msg = document.getElementById('staff-msg');
-    btn.disabled = true;
-    btn.innerText = 'Kaydediliyor...';
-    msg.innerText = '';
-
-    const payload = {
-      action: 'saveDormData',
-      asrama: session.role,
-      pin: session.pin,
-      jumlahAda: Number(document.getElementById('inp-ada').value) || 0,
-      normal: Number(document.getElementById('inp-normal').value) || 0,
-      rusak: Number(document.getElementById('inp-rusak').value) || 0,
-      kendala: Number(document.getElementById('inp-kendala').value) || 0,
-      headsetAda: Number(document.getElementById('inp-hs-ada').value) || 0,
-      butuhTambahan: Number(document.getElementById('inp-tambahan').value) || 0,
-      alasanTambahan: document.getElementById('inp-alasan').value.trim(),
-      tablets,
-      issueItems,
-      headsetIssues
-    };
-
-    const res = await postAPI(payload);
-    btn.disabled = false;
-    btn.innerText = 'Verileri Kaydet';
-
-    if (res.status === 'ok') {
-      document.getElementById('staff-last-update').innerText = `Son güncelleme: ${res.lastUpdate}`;
-      renderStaffResult(payload, res.lastUpdate);
-      playSaveAnimation(() => {
-        switchView('staff-result');
-      });
-    } else {
-      msg.innerText = res.message;
-    }
-  };
-
-    const res = await postAPI(payload);
-    btn.disabled = false;
-    btn.innerText = 'Verileri Kaydet';
-
-    if (res.status === 'ok') {
-      document.getElementById('staff-last-update').innerText = `Son güncelleme: ${res.lastUpdate}`;
-      renderStaffResult(payload, res.lastUpdate);
-      playSaveAnimation(() => {
-        switchView('staff-result');
-      });
-    } else {
-      msg.innerText = res.message;
-    }
-  }
-
-function buildReportHtml(d, dateText) {
-    const hsKurang = Math.max(0, d.jumlahAda - d.headsetAda);
-
-    const tabRows = d.tablets && d.tablets.length
-      ? `<table class="tablet-table">` + d.tablets.map(t => `
-          <tr>
-            <td><span class="tablet-no-pill">${escapeHtml(t.no || '-')}</span></td>
-            <td class="tablet-pic">${escapeHtml(t.pic || '-')}</td>
-          </tr>
-        `).join('') + `</table>`
-      : `<div style="font-size:13px; color:#64748b;">Henüz tablet kaydı yok.</div>`;
-
-    const issHtml = d.issueItems && d.issueItems.length
-      ? `<div class="report-block">
-          <div class="report-block-title">Arızalı / Sorunlu Tabletler</div>
-          ${d.issueItems.map(i => `
-            <div class="detail-row">
-              <span class="tag ${i.tipe === 'Arızalı' ? 'tag-err' : 'tag-warn'}">${escapeHtml(i.tipe)}</span>
-              <div><b>${escapeHtml(i.noTablet || '-')}</b> — ${escapeHtml(i.keterangan || '-')}</div>
-            </div>
-          `).join('')}
-        </div>`
-      : '';
-
-    const hsHtml = hsKurang > 0
-      ? `<div class="report-block">
-          <div class="report-block-title"><span>Eksik Kulaklık</span><span>${hsKurang} adet</span></div>
-          ${(d.headsetIssues || []).map((h, idx) => `
-            <div class="detail-row">
-              <span class="tag ${h.status === 'Arızalı' ? 'tag-err' : 'tag-info'}">#${idx + 1} ${escapeHtml(h.status)}</span>
-              <div>${h.status === 'Arızalı' && h.keterangan ? escapeHtml(h.keterangan) : 'Kayıp / Mevcut değil'}</div>
-            </div>
-          `).join('')}
-        </div>`
-      : '';
-
-    const needHtml = d.butuhTambahan > 0
-      ? `<div class="need-box">
-          <div style="font-weight:700; color:#0b2d48; margin-bottom:4px;">Ek İhtiyaç: ${d.butuhTambahan} adet</div>
-          ${d.alasanTambahan ? `<div style="color:#334155;">Neden: ${escapeHtml(d.alasanTambahan)}</div>` : ''}
-        </div>`
-      : '';
-
-    return `
-      <div class="report-header">
-        <div class="section-title" style="margin:0;">${escapeHtml(d.asrama)}</div>
-        <div class="report-date">${escapeHtml(dateText)}</div>
-      </div>
-
-      <div class="mini-stats">
-        <div class="mini-stat"><b style="color:#0b2d48;">${d.jumlahAda}</b><span>Mevcut</span></div>
-        <div class="mini-stat"><b style="color:#15803d;">${d.normal}</b><span>Sorunsuz</span></div>
-        <div class="mini-stat"><b style="color:#b45309;">${d.kendala}</b><span>Sorunlu</span></div>
-        <div class="mini-stat"><b style="color:#b91c1c;">${d.rusak}</b><span>Arızalı</span></div>
-        <div class="mini-stat"><b style="color:#0e7490;">${d.headsetAda}/${d.jumlahAda}</b><span>Kulaklık</span></div>
-      </div>
-
-      <div class="report-block">
-        <div class="report-block-title"><span>Tablet & Sorumlu Listesi</span><span>${(d.tablets || []).length} cihaz</span></div>
-        ${tabRows}
-      </div>
-
-      ${issHtml}
-      ${hsHtml}
-      ${needHtml}
-    `;
-  }
-
-  function renderStaffResult(d, lastUpdate) {
-    document.getElementById('staff-result-content').innerHTML = buildReportHtml(d, lastUpdate);
-  }
-
-  function renderDashboard() {
-    let totAda = 0, totNormal = 0, totKendala = 0, totRusak = 0, totTambahan = 0, totHsKurang = 0;
-    dashboardData.forEach(d => {
-      totAda += d.jumlahAda; totNormal += d.normal;
-      totKendala += d.kendala; totRusak += d.rusak;
-      totTambahan += d.butuhTambahan; totHsKurang += d.headsetKurang;
-    });
-
-    document.getElementById('admin-global-stats').innerHTML = `
-      <div class="stat-box"><b style="color:#0b2d48;">${totAda}</b><span>Toplam Mevcut</span></div>
-      <div class="stat-box"><b style="color:#15803d;">${totNormal}</b><span>Sorunsuz</span></div>
-      <div class="stat-box"><b style="color:#b45309;">${totKendala}</b><span>Sorunlu</span></div>
-      <div class="stat-box"><b style="color:#b91c1c;">${totRusak}</b><span>Arızalı</span></div>
-      <div class="stat-box"><b style="color:#0e7490;">${totTambahan}</b><span>Ek İhtiyaç</span></div>
-      <div class="stat-box"><b style="color:#9b2226;">${totHsKurang}</b><span>Eksik Kulaklık</span></div>
-    `;
-
-    document.getElementById('admin-dorm-list').innerHTML = dashboardData
-      .map(d => `<div class="card">${buildReportHtml(d, d.lastUpdate)}</div>`)
-      .join('');
-  }
-
-  function shareWhatsApp() {
-    let text = `*YURT TABLET TAKİP RAPORU*\n\n`;
-    dashboardData.forEach(d => {
-      text += `*${d.asrama}* (${d.lastUpdate})\n`;
-      text += `• Tablet: Mevcut ${d.jumlahAda} | Sorunsuz ${d.normal} | Sorunlu ${d.kendala} | Arızalı ${d.rusak}\n`;
-      text += `• Kulaklık: Mevcut ${d.headsetAda}/${d.jumlahAda} (Eksik: ${d.headsetKurang})\n`;
-      if (d.issueItems.length) {
-        text += `• Arıza/Sorun Detayları:\n`;
-        d.issueItems.forEach(i => {
-          text += `  - [${i.tipe}] ${i.noTablet || '-'}: ${i.keterangan || '-'}\n`;
-        });
-      }
-      if (d.headsetIssues.length) {
-        text += `• Eksik Kulaklık Detayları:\n`;
-        d.headsetIssues.forEach((h, idx) => {
-          text += `  - #${idx + 1} ${h.status}${h.status === 'Arızalı' && h.keterangan ? ' (' + h.keterangan + ')' : ''}\n`;
-        });
-      }
-      if (d.butuhTambahan > 0) {
-        text += `• Ek İhtiyaç: ${d.butuhTambahan} adet${d.alasanTambahan ? ` (${d.alasanTambahan})` : ''}\n`;
-      }
-      text += `\n`;
-    });
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-  }
-
-  function escapeHtml(str) {
-    return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-  }
-
-  function logout() {
-    session = { role: '', pin: '' };
-    document.getElementById('login-pin').value = '';
-    document.getElementById('staff-msg').innerText = '';
-    switchView('login');
-  }
-</script>
-</body>
-</html>
+    msg.innerText = 'Doğrulanıyor...
