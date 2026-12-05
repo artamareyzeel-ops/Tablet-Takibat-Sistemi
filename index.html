@@ -426,6 +426,54 @@
     @media (max-width: 420px) {
       .mini-stats { grid-template-columns: repeat(3, 1fr); }
     }
+    /* === POP-UP VALIDASI === */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(11, 45, 72, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      animation: overlayFadeIn 0.2s ease forwards;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 420px;
+      padding: 22px;
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--tulip);
+      box-shadow: 0 18px 40px rgba(11, 45, 72, 0.3);
+      animation: popBounce 0.3s ease;
+    }
+    .modal-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--tulip);
+      margin: 0 0 6px;
+    }
+    .modal-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .modal-list {
+      margin: 0 0 16px;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .modal-list li {
+      margin-bottom: 6px;
+    }
   </style>
 </head>
 <body>
@@ -460,6 +508,15 @@
   <p class="anim-sub">Rapor özeti hazırlanıyor...</p>
 </div>
 
+  <!-- POP-UP UYARI (VALIDASYON) -->
+<div id="modal-error" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-title">Eksik veya Hatalı Bilgi</div>
+    <p class="modal-sub">Kaydetmeden önce lütfen aşağıdaki alanları tamamlayın:</p>
+    <ul id="modal-error-list" class="modal-list"></ul>
+    <button class="btn-primary" style="margin-top:0;" onclick="closeErrorModal()">Tamam, Düzenle</button>
+  </div>
+</div>
 <div class="container">
 
   <!-- VIEW 1: ANA SAYFA (GİRİŞ) -->
@@ -904,7 +961,84 @@
     }
   }
 
+  function showErrorModal(errors) {
+    const list = document.getElementById('modal-error-list');
+    list.innerHTML = errors.map(err => `<li>${escapeHtml(err)}</li>`).join('');
+    document.getElementById('modal-error').classList.remove('hidden');
+  }
+
+  function closeErrorModal() {
+    document.getElementById('modal-error').classList.add('hidden');
+  }
+
+  function validateForm() {
+    const errors = [];
+
+    const adaRaw = document.getElementById('inp-ada').value.trim();
+    const normalRaw = document.getElementById('inp-normal').value.trim();
+    const rusakRaw = document.getElementById('inp-rusak').value.trim();
+    const kendalaRaw = document.getElementById('inp-kendala').value.trim();
+    const hsAdaRaw = document.getElementById('inp-hs-ada').value.trim();
+
+    const ada = Number(adaRaw) || 0;
+    const normal = Number(normalRaw) || 0;
+    const rusak = Number(rusakRaw) || 0;
+    const kendala = Number(kendalaRaw) || 0;
+    const hsAda = Number(hsAdaRaw) || 0;
+    const tambahan = Number(document.getElementById('inp-tambahan').value) || 0;
+    const alasan = document.getElementById('inp-alasan').value.trim();
+
+    // 1. Cek kesesuaian total tablet (Sorunsuz + Arızalı + Sorunlu === Mevcut)
+    const totalKondisi = normal + rusak + kendala;
+    if (adaRaw === '' || normalRaw === '' || rusakRaw === '' || kendalaRaw === '') {
+      errors.push('Mevcut, Sorunsuz, Arızalı ve Sorunlu tablet sayıları boş bırakılamaz.');
+    } else if (totalKondisi !== ada) {
+      errors.push(`Sorunsuz (${normal}) + Arızalı (${rusak}) + Sorunlu (${kendala}) toplamı (${totalKondisi}), Mevcut Tablet sayısıyla (${ada}) eşleşmiyor.`);
+    }
+
+    // 2. Cek Mevcut Kulaklık Sayısı
+    if (hsAdaRaw === '') {
+      errors.push('Mevcut Kulaklık Sayısı alanı zorunludur.');
+    } else if (hsAda < 0 || hsAda > ada) {
+      errors.push(`Mevcut Kulaklık Sayısı (${hsAda}), 0 ile Mevcut Tablet sayısı (${ada}) arasında olmalıdır.`);
+    }
+
+    // 3. Cek semua kolom Tablet No & Sorumlu Kişi yang muncul
+    tablets.forEach((t, i) => {
+      if (!String(t.no || '').trim() || !String(t.pic || '').trim()) {
+        errors.push(`Tablet Listesi #${i + 1}: Tablet No ve Sorumlu Kişi alanları doldurulmalıdır.`);
+      }
+    });
+
+    // 4. Cek semua dropdown & detail Tablet Arızalı / Sorunlu yang muncul
+    issueItems.forEach((item, i) => {
+      if (!String(item.noTablet || '').trim() || !String(item.keterangan || '').trim()) {
+        errors.push(`${item.tipe} Tablet #${i + 1}: Tablet seçimi ve detay açıklaması zorunludur.`);
+      }
+    });
+
+    // 5. Cek detail Kulaklık Arızalı yang muncul
+    headsetIssues.forEach((h, i) => {
+      if (h.status === 'Arızalı' && !String(h.keterangan || '').trim()) {
+        errors.push(`Eksik Kulaklık #${i + 1}: "Arızalı" seçildiği için arıza detayı yazılmalıdır.`);
+      }
+    });
+
+    // 6. Pengecualian Ek İhtiyaç: wajib isi alasan hanya jika > 0
+    if (tambahan > 0 && !alasan) {
+      errors.push(`Ek İhtiyaç (${tambahan} adet) girildiği için "Ek Tablet İhtiyaç Nedeni" doldurulmalıdır.`);
+    }
+
+    return errors;
+  }
+
   async function saveDormData() {
+    const errors = validateForm();
+    if (errors.length > 0) {
+      showErrorModal(errors);
+      return; // Hentikan proses simpan
+    }
+
     const btn = document.getElementById('btn-save');
     const msg = document.getElementById('staff-msg');
     btn.disabled = true;
@@ -926,6 +1060,21 @@
       issueItems,
       headsetIssues
     };
+
+    const res = await postAPI(payload);
+    btn.disabled = false;
+    btn.innerText = 'Verileri Kaydet';
+
+    if (res.status === 'ok') {
+      document.getElementById('staff-last-update').innerText = `Son güncelleme: ${res.lastUpdate}`;
+      renderStaffResult(payload, res.lastUpdate);
+      playSaveAnimation(() => {
+        switchView('staff-result');
+      });
+    } else {
+      msg.innerText = res.message;
+    }
+  };
 
     const res = await postAPI(payload);
     btn.disabled = false;
