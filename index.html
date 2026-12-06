@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     :root {
       --iznik-dark: #0b2d48;
@@ -534,7 +535,11 @@
       <div class="section-title">Yönetici İzleme Paneli</div>
       <div class="section-sub">Tüm yurtlardaki tablet ve kulaklık durumunun canlı özeti.</div>
       <div id="admin-global-stats" class="grid-3" style="margin-bottom:14px;"></div>
-      <button class="btn-wa" onclick="shareWhatsApp()">WhatsApp'tan Rapor Gönder</button>
+      <button class="btn-wa" onclick="shareWhatsApp()">WhatsApp'tan Metin Raporu Gönder</button>
+      <div class="grid-2">
+        <button class="btn-primary" style="margin-top:10px;" onclick="downloadExcel()">Excel İndir (.xlsx)</button>
+        <button class="btn-gold" style="margin-top:10px;" onclick="shareExcelWhatsApp()">Excel'i WA'da Paylaş</button>
+      </div>
       <div class="grid-2">
         <button class="btn-outline" onclick="loadDashboard()">Verileri Yenile</button>
         <button class="btn-outline" onclick="logout()">Çıkış Yap</button>
@@ -1094,6 +1099,177 @@
       }
       text += `\n`;
     });
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  // --- EXPORT EXCEL (.xlsx) RAPI & SHARE WA ---
+  async function createStyledExcelFile() {
+    if (!dashboardData || !dashboardData.length) {
+      alert('İndirilecek veri bulunamadı.');
+      return null;
+    }
+
+    const wb = new ExcelJS.Workbook();
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const fileName = `Yurt_Tablet_Raporu_${todayStr}.xlsx`;
+
+    const borderThin = {
+      top: { style: 'thin', color: { argb: 'FFD6D3D1' } },
+      left: { style: 'thin', color: { argb: 'FFD6D3D1' } },
+      bottom: { style: 'thin', color: { argb: 'FFD6D3D1' } },
+      right: { style: 'thin', color: { argb: 'FFD6D3D1' } }
+    };
+
+    const styleHeaderRow = (row) => {
+      row.height = 24;
+      row.eachCell(cell => {
+        cell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0B2D48' } };
+        cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+        cell.border = borderThin;
+      });
+    };
+
+    // SHEET 1: GENEL ÖZET
+    const ws1 = wb.addWorksheet('Genel Özet');
+    ws1.mergeCells('A1:J1');
+    ws1.getCell('A1').value = `YURT TABLET TAKİP SİSTEMİ - GENEL RAPOR (${todayStr})`;
+    ws1.getCell('A1').font = { name: 'Calibri', size: 14, bold: true, color: { argb: 'FFFFFFFF' } };
+    ws1.getCell('A1').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF145374' } };
+    ws1.getCell('A1').alignment = { vertical: 'middle', horizontal: 'center' };
+    ws1.getRow(1).height = 30;
+
+    ws1.addRow([]);
+    const h1 = ws1.addRow([
+      'Yurt Adı', 'Mevcut', 'Sorunsuz', 'Sorunlu', 'Arızalı',
+      'Mevcut Kulaklık', 'Eksik Kulaklık', 'Ek İhtiyaç', 'İhtiyaç Nedeni', 'Son Güncelleme'
+    ]);
+    styleHeaderRow(h1);
+
+    let tAda = 0, tNorm = 0, tKend = 0, tRus = 0, tHsAda = 0, tHsKur = 0, tTamb = 0;
+
+    dashboardData.forEach((d, idx) => {
+      tAda += d.jumlahAda; tNorm += d.normal; tKend += d.kendala;
+      tRus += d.rusak; tHsAda += d.headsetAda; tHsKur += d.headsetKurang;
+      tTamb += d.butuhTambahan;
+
+      const r = ws1.addRow([
+        d.asrama, d.jumlahAda, d.normal, d.kendala, d.rusak,
+        d.headsetAda, d.headsetKurang, d.butuhTambahan,
+        d.alasanTambahan || '-', d.lastUpdate
+      ]);
+      r.height = 20;
+      r.eachCell((cell, colNum) => {
+        cell.font = { name: 'Calibri', size: 11 };
+        cell.border = borderThin;
+        cell.alignment = { vertical: 'middle', horizontal: (colNum >= 2 && colNum <= 8) ? 'center' : 'left', wrapText: true };
+        if (idx % 2 === 1) {
+          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+        }
+      });
+    });
+
+    const totRow = ws1.addRow(['TOPLAM', tAda, tNorm, tKend, tRus, tHsAda, tHsKur, tTamb, '', '']);
+    totRow.height = 24;
+    totRow.eachCell((cell, colNum) => {
+      cell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF0B2D48' } };
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2E8F0' } };
+      cell.border = borderThin;
+      cell.alignment = { vertical: 'middle', horizontal: (colNum >= 2 && colNum <= 8) ? 'center' : 'left' };
+    });
+
+    ws1.columns = [
+      { width: 24 }, { width: 10 }, { width: 11 }, { width: 10 }, { width: 10 },
+      { width: 15 }, { width: 14 }, { width: 12 }, { width: 28 }, { width: 18 }
+    ];
+
+    // SHEET 2: TABLET VE SORUMLULAR
+    const ws2 = wb.addWorksheet('Tablet ve Sorumlular');
+    const h2 = ws2.addRow(['Yurt Adı', 'Tablet No', 'Sorumlu Kişi']);
+    styleHeaderRow(h2);
+
+    dashboardData.forEach(d => {
+      (d.tablets || []).forEach(t => {
+        const r = ws2.addRow([d.asrama, t.no || '-', t.pic || '-']);
+        r.eachCell(cell => {
+          cell.font = { name: 'Calibri', size: 11 };
+          cell.border = borderThin;
+          cell.alignment = { vertical: 'middle', horizontal: 'left' };
+        });
+      });
+    });
+    ws2.columns = [{ width: 24 }, { width: 18 }, { width: 28 }];
+
+    // SHEET 3: ARIZA VE EKSİKLER
+    const ws3 = wb.addWorksheet('Arıza ve Eksikler');
+    const h3 = ws3.addRow(['Yurt Adı', 'Kategori', 'Cihaz / Sıra', 'Durum / Açıklama']);
+    styleHeaderRow(h3);
+
+    dashboardData.forEach(d => {
+      (d.issueItems || []).forEach(i => {
+        const r = ws3.addRow([d.asrama, `Tablet (${i.tipe})`, i.noTablet || '-', i.keterangan || '-']);
+        r.eachCell(cell => {
+          cell.font = { name: 'Calibri', size: 11 };
+          cell.border = borderThin;
+          cell.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
+        });
+      });
+      (d.headsetIssues || []).forEach((h, idx) => {
+        const det = h.status === 'Arızalı' && h.keterangan ? `Arızalı: ${h.keterangan}` : 'Kayıp';
+        const r = ws3.addRow([d.asrama, 'Eksik Kulaklık', `Kulaklık #${idx + 1}`, det]);
+        r.eachCell(cell => {
+          cell.font = { name: 'Calibri', size: 11 };
+          cell.border = borderThin;
+          cell.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
+        });
+      });
+    });
+    ws3.columns = [{ width: 24 }, { width: 18 }, { width: 16 }, { width: 42 }];
+
+    const buffer = await wb.xlsx.writeBuffer();
+    const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    return { blob, fileName };
+  }
+
+  async function downloadExcel() {
+    const result = await createStyledExcelFile();
+    if (!result) return;
+    const url = URL.createObjectURL(result.blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = result.fileName;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function shareExcelWhatsApp() {
+    const result = await createStyledExcelFile();
+    if (!result) return;
+
+    const file = new File([result.blob], result.fileName, { type: result.blob.type });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: 'Yurt Tablet Takip Raporu',
+          text: 'Sayın Yetkili, güncel yurt tablet ve kulaklık takip raporu ektedir.'
+        });
+        return;
+      } catch (e) {
+        if (e.name === 'AbortError') return;
+      }
+    }
+
+    const url = URL.createObjectURL(result.blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = result.fileName;
+    a.click();
+    URL.revokeObjectURL(url);
+
+    alert('Excel dosyası indirildi. Açılan WhatsApp penceresine indirilen dosyayı ekleyip gönderebilirsiniz.');
+    const text = `Sayın Yetkili,\nGüncel *Yurt Tablet ve Kulaklık Takip Raporu* (Excel) ekte sunulmuştur.`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   }
 
