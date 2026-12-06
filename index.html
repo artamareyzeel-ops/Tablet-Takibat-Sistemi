@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4a359' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='2' width='16' height='20' rx='2' ry='2'/%3E%3Cline x1='12' y1='18' x2='12.01' y2='18'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     :root {
@@ -95,6 +95,81 @@
       background: linear-gradient(90deg, var(--iznik-dark), var(--bosphorus), var(--gold), var(--tulip));
     }
 
+    /* === KARTU KATA MUTIARA === */
+    .quote-card {
+      background: linear-gradient(135deg, #fffdf9 0%, #f8f1e5 100%);
+      border: 1px solid rgba(212, 163, 89, 0.5);
+      border-radius: 18px;
+      padding: 18px 22px;
+      text-align: center;
+      margin-bottom: 16px;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(11, 45, 72, 0.05);
+    }
+    .quote-mark {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 26px;
+      line-height: 1;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .quote-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--iznik-dark);
+      margin: 0;
+    }
+    .quote-author {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #9b6b28;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    /* === PANEL EDIT KATA MUTIARA (LIPAT / ACCORDION DI ADMIN) === */
+    details.quote-accordion {
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(11, 45, 72, 0.05);
+      overflow: hidden;
+    }
+    details.quote-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--iznik-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fdfbf7;
+      user-select: none;
+    }
+    details.quote-accordion summary::-webkit-details-marker { display: none; }
+    details.quote-accordion summary::after {
+      content: '+';
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold);
+      transition: transform 0.2s ease;
+    }
+    details.quote-accordion[open] summary::after {
+      content: '−';
+    }
+    .quote-accordion-body {
+      padding: 4px 18px 18px;
+      border-top: 1px dashed var(--border);
+    }
+
     .section-title { font-family: 'Cinzel', Georgia, serif; margin: 2px 0 4px; font-size: 17px; font-weight: 700; color: var(--iznik-dark); }
     .section-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
     .sub-heading {
@@ -133,7 +208,7 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 14px;
+      margin-top: 12px;
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
@@ -185,7 +260,7 @@
 
     .warn { background: #fef3c7; color: var(--warn); padding: 8px 12px; border-radius: 10px; font-size: 12px; margin-top: 10px; font-weight: 600; }
     .msg { text-align: center; font-size: 13px; font-weight: 600; margin-top: 12px; color: var(--iznik-blue); }
-    .footer-note { text-align: center; font-size: 11px; color: #847a6a; margin-top: 18px; }
+    .footer-note { text-align: center; font-size: 11px; color: #847a6a; margin-top: 14px; }
 
     .saved-banner {
       display: flex;
@@ -449,6 +524,13 @@
       <div id="login-msg" class="msg"></div>
     </div>
 
+    <!-- KATA MUTIARA (GÜNÜN SÖZÜ) -->
+    <div id="home-quote-card" class="quote-card">
+      <div class="quote-mark">❝</div>
+      <p class="quote-text" id="home-quote-text">Emanete riayet, tertip ve düzenle güzeldir.</p>
+      <div class="quote-author" id="home-quote-author">— Yurt Yönetimi</div>
+    </div>
+
     <div class="footer-note">Google E-Tablolar ile otomatik senkronize</div>
   </div>
 
@@ -538,11 +620,22 @@
       <div id="admin-global-stats" class="grid-3" style="margin-bottom:14px;"></div>
       <button class="btn-wa" onclick="shareWhatsApp()">WhatsApp'tan Metin Raporu Gönder</button>
       <button class="btn-primary" style="margin-top:10px;" onclick="downloadExcel()">Excel İndir (.xlsx)</button>
-      <div class="grid-2">
-        <button class="btn-outline" onclick="loadDashboard()">Verileri Yenile</button>
-        <button class="btn-outline" onclick="logout()">Çıkış Yap</button>
-      </div>
+      <button class="btn-outline" style="margin-top:10px;" onclick="logout()">Çıkış Yap</button>
     </div>
+
+    <!-- PANEL LIPAT: EDIT KATA MUTIARA (TIDAK MENGGANGGU TOMBOL UTAMA) -->
+    <details class="quote-accordion">
+      <summary>Günün Sözünü Düzenle (Ana Sayfa)</summary>
+      <div class="quote-accordion-body">
+        <label for="inp-quote-text">Söz Metni</label>
+        <textarea id="inp-quote-text" rows="2" placeholder="Ana sayfada görünecek güzel bir söz yazın..."></textarea>
+        <label for="inp-quote-author">Yazar / Kaynak (İsteğe Bağlı)</label>
+        <input type="text" id="inp-quote-author" placeholder="Örn: Mevlânâ, Hz. Ali, Atasözü...">
+        <button class="btn-gold" id="btn-save-quote" onclick="saveQuote()">Sözü Kaydet</button>
+        <div id="quote-msg" class="msg"></div>
+      </div>
+    </details>
+
     <div id="admin-dorm-list"></div>
   </div>
 
@@ -556,6 +649,7 @@
   let adminHasPin = true;
   let session = { role: '', pin: '' };
   let dashboardData = [];
+  let currentQuote = { text: 'Emanete riayet, tertip ve düzenle güzeldir.', author: 'Yurt Yönetimi' };
 
   let tablets = [];
   let issueItems = [];
@@ -567,6 +661,7 @@
       const data = await res.json();
       configList = data.dorms || [];
       adminHasPin = data.adminHasPin;
+      if (data.quote) applyQuoteToUI(data.quote);
 
       const sel = document.getElementById('login-role');
       sel.innerHTML = '';
@@ -579,6 +674,20 @@
       document.getElementById('login-msg').innerText = 'Bağlantı hatası. SCRIPT_URL adresini kontrol edin.';
     }
   };
+
+  function applyQuoteToUI(q) {
+    currentQuote = { text: q.text || '', author: q.author || '' };
+    document.getElementById('home-quote-text').innerText = currentQuote.text;
+    const authorEl = document.getElementById('home-quote-author');
+    if (currentQuote.author) {
+      authorEl.innerText = `— ${currentQuote.author}`;
+      authorEl.classList.remove('hidden');
+    } else {
+      authorEl.classList.add('hidden');
+    }
+    document.getElementById('inp-quote-text').value = currentQuote.text;
+    document.getElementById('inp-quote-author').value = currentQuote.author;
+  }
 
   function togglePinField() {
     const role = document.getElementById('login-role').value;
@@ -641,6 +750,7 @@
       if (res.status !== 'ok') { msg.innerText = res.message; return; }
       session = { role, pin };
       dashboardData = res.summary;
+      if (res.quote) applyQuoteToUI(res.quote);
       msg.innerText = '';
       playLoginAnimation('Hoş Geldiniz, Yönetici', 'İzleme paneli hazırlanıyor...', () => {
         renderDashboard();
@@ -679,6 +789,33 @@
       playLoginAnimation('Hoş Geldiniz', `${role} verileri açılıyor...`, () => {
         switchView('staff');
       });
+    }
+  }
+
+  async function saveQuote() {
+    const text = document.getElementById('inp-quote-text').value.trim();
+    const author = document.getElementById('inp-quote-author').value.trim();
+    const btn = document.getElementById('btn-save-quote');
+    const msg = document.getElementById('quote-msg');
+
+    if (!text) {
+      msg.innerText = 'Söz metni boş bırakılamaz.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = 'Kaydediliyor...';
+    msg.innerText = '';
+
+    const res = await postAPI({ action: 'saveQuote', pin: session.pin, text, author });
+    btn.disabled = false;
+    btn.innerText = 'Sözü Kaydet';
+
+    if (res.status === 'ok') {
+      applyQuoteToUI(res.quote);
+      msg.innerText = 'Günün sözü başarıyla güncellendi!';
+    } else {
+      msg.innerText = res.message;
     }
   }
 
@@ -1044,14 +1181,6 @@
     switchView('staff');
   }
 
-  async function loadDashboard() {
-    const res = await postAPI({ action: 'getDashboard', pin: session.pin });
-    if (res.status === 'ok') {
-      dashboardData = res.summary;
-      renderDashboard();
-    }
-  }
-
   function renderDashboard() {
     let totAda = 0, totNormal = 0, totKendala = 0, totRusak = 0, totTambahan = 0, totHsKurang = 0;
     dashboardData.forEach(d => {
@@ -1100,7 +1229,7 @@
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   }
 
-  // --- EXPORT EXCEL (.xlsx) RAPI & SHARE WA ---
+  // --- EXPORT EXCEL (.xlsx) RAPI ---
   async function createStyledExcelFile() {
     if (!dashboardData || !dashboardData.length) {
       alert('İndirilecek veri bulunamadı.');
@@ -1128,7 +1257,6 @@
       });
     };
 
-    // SHEET 1: GENEL ÖZET
     const ws1 = wb.addWorksheet('Genel Özet');
     ws1.mergeCells('A1:J1');
     ws1.getCell('A1').value = `YURT TABLET TAKİP SİSTEMİ - GENEL RAPOR (${todayStr})`;
@@ -1181,7 +1309,6 @@
       { width: 15 }, { width: 14 }, { width: 12 }, { width: 28 }, { width: 18 }
     ];
 
-    // SHEET 2: TABLET VE SORUMLULAR
     const ws2 = wb.addWorksheet('Tablet ve Sorumlular');
     const h2 = ws2.addRow(['Yurt Adı', 'Tablet No', 'Sorumlu Kişi']);
     styleHeaderRow(h2);
@@ -1198,7 +1325,6 @@
     });
     ws2.columns = [{ width: 24 }, { width: 18 }, { width: 28 }];
 
-    // SHEET 3: ARIZA VE EKSİKLER
     const ws3 = wb.addWorksheet('Arıza ve Eksikler');
     const h3 = ws3.addRow(['Yurt Adı', 'Kategori', 'Cihaz / Sıra', 'Durum / Açıklama']);
     styleHeaderRow(h3);
@@ -1240,37 +1366,6 @@
     URL.revokeObjectURL(url);
   }
 
-  async function shareExcelWhatsApp() {
-    const result = await createStyledExcelFile();
-    if (!result) return;
-
-    const file = new File([result.blob], result.fileName, { type: result.blob.type });
-
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({
-          files: [file],
-          title: 'Yurt Tablet Takip Raporu',
-          text: 'Sayın Yetkili, güncel yurt tablet ve kulaklık takip raporu ektedir.'
-        });
-        return;
-      } catch (e) {
-        if (e.name === 'AbortError') return;
-      }
-    }
-
-    const url = URL.createObjectURL(result.blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = result.fileName;
-    a.click();
-    URL.revokeObjectURL(url);
-
-    alert('Excel dosyası indirildi. Açılan WhatsApp penceresine indirilen dosyayı ekleyip gönderebilirsiniz.');
-    const text = `Sayın Yetkili,\nGüncel *Yurt Tablet ve Kulaklık Takip Raporu* (Excel) ekte sunulmuştur.`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-  }
-
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
@@ -1279,6 +1374,7 @@
     session = { role: '', pin: '' };
     document.getElementById('login-pin').value = '';
     document.getElementById('staff-msg').innerText = '';
+    document.getElementById('quote-msg').innerText = '';
     switchView('login');
   }
 </script>
